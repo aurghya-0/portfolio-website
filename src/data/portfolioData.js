@@ -1,9 +1,9 @@
 export const AUTHOR_INFO = {
   name: "Aurghyadip Kundu",
   role: "Assistant Professor",
-  department: "Computer Science & Engineering",
-  institution: "NSHM Knowledge Campus, Durgapur",
-  location: "Durgapur, WB, India",
+  department: "Engineering, Science and Humanities",
+  institution: "VIT Pune",
+  location: "Pune, MH, India",
   email: "aurghyadipk@yahoo.com",
   phone: "+91 8240461858",
   github: "https://github.com/aurghya-0",
@@ -183,7 +183,7 @@ export const RESEARCH_PILLARS = [
 
 export const KEY_METRICS = [
   { key: "Current Designation", val: "Assistant Professor" },
-  { key: "Institution", val: "NSHM Knowledge Campus" },
+  { key: "Institution", val: "VIT Pune" },
   { key: "Academic Experience", val: "Since Feb 2022" },
   { key: "Postgraduate Degree", val: "M.Tech CSE", highlight: true },
   { key: "Undergraduate Degree", val: "B.Tech IT" },
@@ -401,7 +401,15 @@ export const COURSES = [
 
 export const EXPERIENCE = [
   {
-    period: "Aug 2024 — Present",
+    period: "Sep 2026 — Present",
+    role: "Assistant Professor, Dept. of Engineering, Science and Humanities",
+    institution: "VIT Pune, Maharashtra",
+    bullets: [
+      "Faculty member in the Department of Engineering, Science and Humanities."
+    ]
+  },
+  {
+    period: "Aug 2024 — Aug 2026",
     role: "Assistant Professor, Dept. of Computer Science & Engineering",
     institution: "NSHM Knowledge Campus, Durgapur, West Bengal",
     bullets: [
@@ -448,7 +456,7 @@ export const EXPERIENCE = [
 export const LEADERSHIP = [
   {
     category: "Accreditation & Quality Assurance",
-    type: "Core Committee Member · 2024–Present",
+    type: "Core Committee Member · 2024–2026",
     icon: "award",
     title: "Internal Quality Assurance Cell (IQAC)",
     institution: "NSHM Knowledge Campus, Durgapur",
@@ -480,7 +488,7 @@ export const LEADERSHIP = [
   },
   {
     category: "Student Innovation & Coding Clubs",
-    type: "Faculty Advisor · Aug 2024–Present",
+    type: "Faculty Advisor · Aug 2024–Aug 2026",
     icon: "users",
     title: "CodeNEST — Institutional Coding Club",
     institution: "NSHM Knowledge Campus, Durgapur",
@@ -488,7 +496,7 @@ export const LEADERSHIP = [
   },
   {
     category: "Student Innovation & Coding Clubs",
-    type: "Founding Member · Nov 2024–Present",
+    type: "Founding Member · Nov 2024–Aug 2026",
     icon: "code",
     title: "Open Source Student Developers Club",
     institution: "NSHM Knowledge Campus, Durgapur",

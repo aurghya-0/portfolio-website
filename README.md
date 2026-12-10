@@ -1,6 +1,6 @@
 # Aurghyadip Kundu — Academic & Faculty Portfolio (React + Vite)
 
-A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor of Computer Science & Engineering at NSHM Knowledge Campus, Durgapur. Built with **React 18**, **Vite**, and styled with an **Academic Syllabus / Midnight Slate Design System**.
+A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor in the Department of Engineering, Science and Humanities at VIT Pune. Built with **React 18**, **Vite**, and styled with an **Academic Syllabus / Midnight Slate Design System**.
 
 ---
 

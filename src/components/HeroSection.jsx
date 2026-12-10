@@ -57,7 +57,7 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
         {/* Overlay Glass Badge */}
         <div className="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[10px] text-center text-white font-medium tracking-wide shadow-md flex items-center justify-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-crimson)] animate-ping"></span>
-          <span>Dept. of CSE · NSHM</span>
+          <span>Engineering, Science & Humanities</span>
         </div>
       </div>
     </div>

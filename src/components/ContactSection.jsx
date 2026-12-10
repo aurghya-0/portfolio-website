@@ -28,7 +28,7 @@ ORG:${AUTHOR_INFO.institution}
 EMAIL;TYPE=INTERNET,WORK:${AUTHOR_INFO.email}
 TEL;TYPE=CELL:${AUTHOR_INFO.phone}
 URL:${AUTHOR_INFO.github}
-NOTE:Assistant Professor of Computer Science & Engineering and Open Source Developer.
+NOTE:Assistant Professor (${AUTHOR_INFO.department}) and Open Source Developer.
 END:VCARD`;
 
     const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });

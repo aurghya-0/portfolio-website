@@ -62,8 +62,8 @@ export default function PresentationModal({ isOpen, onClose, theme, onThemeChang
               className="relative w-28 h-36 sm:w-32 sm:h-40 object-cover rounded-xl border-2 border-[var(--border-main)] shadow-xl"
               onError={(e) => { e.currentTarget.src = "/profile.jpg"; }}
             />
-            <div className="absolute bottom-1.5 left-1.5 right-1.5 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md border border-white/10 font-mono text-[9px] text-center text-white font-semibold shadow-md">
-              Dept. of CSE
+            <div className="absolute bottom-1.5 left-1.5 right-1.5 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md border border-white/10 font-mono text-[9px] text-center text-white font-semibold shadow-md leading-tight">
+              Engg., Sci. & Humanities
             </div>
           </div>
 
@@ -90,7 +90,7 @@ export default function PresentationModal({ isOpen, onClose, theme, onThemeChang
               <span>Academic Profile</span>
             </div>
             <p className="text-xs sm:text-sm theme-heading leading-snug font-medium">
-              Assistant Professor in CSE with 4+ years of academic instruction across CSE & IT. Specializes in Python, DSA/DAA, Software Engineering, C Programming, and OBE curriculum design.
+              Assistant Professor with 4+ years of academic instruction across CSE, IT & Engineering, Science and Humanities. Specializes in Python, DSA/DAA, Software Engineering, C Programming, and OBE curriculum design.
             </p>
           </div>
 
