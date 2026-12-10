@@ -78,14 +78,10 @@ export default function SyncTaskApp() {
   const progressPercent = Math.round((completedCount / sampleTasks.length) * 100) || 0;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] font-sans relative selection:bg-purple-500 selection:text-white transition-colors duration-300">
+    <div className="product-page synctask-page min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] font-sans relative selection:bg-[var(--accent-crimson)] selection:text-white transition-colors duration-300">
       {/* Background Grid Pattern */}
       <div className="bg-grid-pattern fixed inset-0 pointer-events-none opacity-60"></div>
       
-      {/* Glow Orbs */}
-      <div className="fixed top-20 left-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
-      <div className="fixed bottom-20 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-glow" style={{ animationDelay: '3s' }}></div>
-
       {/* Header Bar */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--bg-header)] border-b border-[var(--border-main)] transition-colors">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -98,7 +94,7 @@ export default function SyncTaskApp() {
               <ArrowLeft className="w-5 h-5" />
             </a>
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
+              <div className="w-9 h-9 rounded-sm bg-[var(--accent-crimson)] flex items-center justify-center text-white">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <span className="font-bold text-xl tracking-tight theme-title">
@@ -160,14 +156,14 @@ export default function SyncTaskApp() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-20 px-4 sm:px-6 max-w-6xl mx-auto text-center">
+      <section className="synctask-hero relative pt-12 pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-400 text-xs font-semibold uppercase tracking-wider mb-6 animate-pulse">
           <Sparkles className="w-3.5 h-3.5" /> Native Android Task Management
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight theme-title max-w-4xl mx-auto leading-tight mb-6">
+        <h1 className="synctask-title theme-title max-w-4xl leading-[.9] mb-6">
           Stay Organized. <br />
-          <span className="bg-gradient-to-r from-purple-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+          <span className="theme-crimson">
             Sync Seamlessly Across Devices.
           </span>
         </h1>
@@ -198,7 +194,7 @@ export default function SyncTaskApp() {
         </div>
 
         {/* Feature Highlights Grid */}
-        <div id="features" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left mb-20">
+        <div id="features" className="synctask-features grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left mb-20">
           <div className="glass-card p-6 rounded-2xl">
             <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4 border border-purple-500/20">
               <Zap className="w-6 h-6" />
@@ -264,7 +260,7 @@ export default function SyncTaskApp() {
         <div id="demo" className="max-w-xl mx-auto mb-20 text-left">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold theme-title mb-2">Experience SyncTask Interface</h2>
-            <p className="text-sm text-[var(--text-muted)]">Try adding, completing, or filtering tasks below in this live interactive view.</p>
+            <p className="text-sm text-[var(--text-muted)]">Try adding, completing, or filtering tasks below. This preview is local to the page and does not sync or persist.</p>
           </div>
 
           <div className="rounded-3xl border-2 border-purple-500/30 bg-[var(--bg-card)] shadow-2xl p-5 sm:p-6 backdrop-blur-xl relative overflow-hidden">
@@ -286,9 +282,9 @@ export default function SyncTaskApp() {
                 <span className="theme-muted">Daily Completion</span>
                 <span className="text-purple-400 font-mono">{completedCount} of {sampleTasks.length} ({progressPercent}%)</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-purple-950/40 overflow-hidden">
+              <div className="w-full h-2 rounded-sm bg-[var(--border-main)] overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-purple-500 to-indigo-400 transition-all duration-500 rounded-full" 
+                  className="h-full bg-[var(--accent-crimson)] transition-all duration-500 rounded-sm"
                   style={{ width: `${progressPercent}%` }}
                 ></div>
               </div>
@@ -394,7 +390,7 @@ export default function SyncTaskApp() {
         </div>
 
         {/* Play Store Link Callout */}
-        <div className="p-8 rounded-3xl bg-gradient-to-r from-purple-900/30 via-indigo-900/30 to-purple-900/30 border border-purple-500/30 text-center max-w-3xl mx-auto">
+        <div className="p-8 rounded-sm bg-[var(--bg-surface)] border border-[var(--border-main)] text-center max-w-3xl mx-auto">
           <h3 className="text-2xl font-bold theme-title mb-3">Google Play Store & Compliance</h3>
           <p className="text-sm text-[var(--text-muted)] max-w-xl mx-auto mb-6">
             SyncTask adheres strictly to Google Play Developer Policies. Review our comprehensive Privacy Policy detailing data collection, cloud sync security, and user rights.

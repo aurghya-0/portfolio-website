@@ -42,31 +42,23 @@ END:VCARD`;
   };
 
   return (
-    <section id="contact" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-none">
-      {/* Eyebrow */}
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase font-semibold">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-          <span>Communication</span>
+    <section id="contact" className="portfolio-section border-none">
+      <div className="section-head">
+        <h2>Start a conversation</h2>
+        <div className="flex flex-col items-start gap-3">
+          <p className="section-note">For academic collaborations, curriculum advisory, guest lectures, roles, and student inquiries.</p>
+          <button onClick={handleDownloadVCard} className="dossier-action" title="Download contact details as .vcf file">
+            <Mail size={12} />
+            Save contact
+          </button>
         </div>
-
-        <button
-          onClick={handleDownloadVCard}
-          className="px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-body hover:text-[var(--accent-crimson)] font-mono text-xs flex items-center gap-1.5 transition-all duration-200 shadow-sm cursor-pointer"
-          title="Download contact details as .vcf file"
-        >
-          <Mail size={12} className="text-[var(--accent-crimson)]" />
-          <span>Save Contact (.vcf)</span>
-        </button>
       </div>
 
-      <div className="relative rounded-2xl p-6 sm:p-10 bg-gradient-to-br from-[var(--bg-surface)] to-[var(--bg-page)] border border-[var(--border-main)] shadow-lg overflow-hidden">
-        {/* Decorative Glow Orb */}
-        <div className="absolute -bottom-20 -right-20 w-72 h-72 bg-[var(--glow-orb)] rounded-full blur-3xl pointer-events-none" />
+      <div className="relative rounded-sm p-6 sm:p-10 bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-lg overflow-hidden">
 
-        <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-3 tracking-tight">
+        <h3 className="text-3xl sm:text-4xl font-bold theme-title mb-3 tracking-tight">
           Office Hours & Academic Inquiries
-        </h2>
+        </h3>
         <p className="text-xs sm:text-sm theme-body max-w-2xl mb-6 leading-relaxed">
           Open to collaborative research projects, guest lectures, curriculum advisory, and academic roles. Students and researchers can get in touch via email, LinkedIn, or the form below.
         </p>

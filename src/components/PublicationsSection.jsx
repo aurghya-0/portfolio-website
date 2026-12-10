@@ -27,16 +27,11 @@ export default function PublicationsSection({ onCopyBibtex }) {
   });
 
   return (
-    <section id="publications" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Scholarly Output & Research</span>
+    <section id="publications" className="portfolio-section">
+      <div className="section-head">
+        <h2>Research publications</h2>
+        <p className="section-note">Search the publication record by topic, venue, or method, then open abstracts and copy citable BibTeX.</p>
       </div>
-
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-6 tracking-tight">
-        Research Publications & Preprints
-      </h2>
 
       {/* Toolbar: Search & Filter Tabs */}
       <div className="space-y-3.5 mb-6">

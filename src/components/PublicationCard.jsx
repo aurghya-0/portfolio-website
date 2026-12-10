@@ -77,7 +77,7 @@ export default function PublicationCard({ pub, onCopyBibtex }) {
 
       {/* Abstract Drawer */}
       {showAbstract && (
-        <div className="mt-4 p-4 rounded-xl bg-[var(--bg-input)] border-l-4 border-[var(--accent-crimson)] text-xs theme-body leading-relaxed shadow-inner">
+        <div className="mt-4 p-4 rounded-sm bg-[var(--bg-input)] border border-[var(--border-main)] text-xs theme-body leading-relaxed">
           {pub.abstract}
         </div>
       )}

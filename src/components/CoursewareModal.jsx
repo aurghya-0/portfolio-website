@@ -84,7 +84,7 @@ export default function CoursewareModal({ site, onClose }) {
                 href={site.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
+                className="dossier-action primary"
               >
                 <span>Launch Live Site</span>
                 <ExternalLink size={14} />

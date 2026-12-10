@@ -18,18 +18,18 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
   };
 
   return (
-    <section id="courseware" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Section Header Eyebrow */}
+    <section id="courseware" className="portfolio-section">
+      <div className="section-head">
+        <h2>Coursework mini-sites & laboratory portals</h2>
+        <p className="section-note">Dedicated learning environments for operating systems, programming foundations, data science, and Java.</p>
+      </div>
       <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
-        <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase font-semibold">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-          <span>CSE-420 · Interactive Courseware Portals</span>
-        </div>
+        <span className="sheet-number">Interactive courseware</span>
 
         <div className="flex items-center gap-3">
           <button 
             onClick={handleOpenShowcase}
-            className="px-3.5 py-1 rounded-full bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+            className="dossier-action primary"
           >
             <span>Open Standalone Showcase Page</span>
             <ExternalLink size={12} />
@@ -40,11 +40,7 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
         </div>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-3 tracking-tight">
-        Coursework Mini-Websites & Laboratory Portals
-      </h2>
-
-      <p className="text-xs sm:text-sm theme-muted max-w-3xl mb-8 leading-relaxed font-sans">
+      <p className="text-sm theme-muted max-w-3xl mb-8 leading-relaxed">
         Bespoke academic mini-websites, interactive laboratory visualizers, courseware documentation portals, and open-source codebases authored specifically to support undergraduate CSE & IT instruction under the MAKAUT curriculum.
       </p>
 
@@ -116,7 +112,7 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
                   href={site.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-1 shadow-sm transition-all active:scale-95 cursor-pointer"
+                  className="dossier-action primary"
                 >
                   <Globe size={13} />
                   <span>Visit Site</span>

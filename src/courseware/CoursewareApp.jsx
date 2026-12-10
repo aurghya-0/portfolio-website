@@ -74,7 +74,7 @@ export default function CoursewareApp() {
   });
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] theme-body font-sans text-left relative selection:bg-[var(--accent-crimson)] selection:text-white animate-in fade-in duration-300">
+    <div className="product-page courseware-page min-h-screen bg-[var(--bg-page)] theme-body font-sans text-left relative selection:bg-[var(--accent-crimson)] selection:text-white animate-in fade-in duration-300">
       <PageTransitionCurtain isTransitioning={transitionState.active} message={transitionState.message} />
 
       {/* Background Grid Pattern */}
@@ -121,16 +121,14 @@ export default function CoursewareApp() {
       <main className="max-w-7xl mx-auto px-6 sm:px-10 py-10 space-y-10 relative z-10">
         
         {/* Page Hero Title Banner */}
-        <div className="glass-card p-8 sm:p-10 rounded-3xl border border-[var(--border-main)] shadow-xl relative overflow-hidden bg-[var(--bg-card)]/70 backdrop-blur-xl">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-[var(--glow-orb)] rounded-full blur-3xl pointer-events-none opacity-40"></div>
-
+        <div className="courseware-cover glass-card p-8 sm:p-10 rounded-3xl border border-[var(--border-main)] shadow-xl relative overflow-hidden bg-[var(--bg-card)]/70">
           <div className="relative z-10 space-y-4 max-w-4xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-tag)] border border-[var(--border-main)] theme-crimson font-mono text-xs font-bold shadow-xs">
               <Globe size={14} className="text-[var(--accent-gold)]" />
               <span>ACADEMIC COURSEWARE & LABORATORY PORTALS</span>
             </div>
 
-            <h1 className="font-['Cinzel'] font-extrabold text-3xl sm:text-4xl lg:text-5xl theme-title tracking-tight leading-tight">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl theme-title leading-[.86] max-w-4xl">
               Coursework Mini-Websites & Interactive Labs
             </h1>
 
@@ -278,7 +276,7 @@ export default function CoursewareApp() {
                     href={site.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-95 cursor-pointer"
+                    className="dossier-action primary flex-1 justify-center"
                   >
                     <Globe size={14} />
                     <span>Open Live Site</span>

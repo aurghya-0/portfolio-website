@@ -55,7 +55,7 @@ export default function CoursewareIframeModal({ site, onClose }) {
               href={site.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+              className="dossier-action primary"
             >
               <Globe size={13} />
               <span className="hidden sm:inline">Open in New Tab</span>

@@ -4,24 +4,21 @@ import ThemeToggle from './ThemeToggle';
 
 export default function MobileHeader({ isOpen, toggleMenu, theme, onThemeChange }) {
   return (
-    <header className="lg:hidden sticky top-0 z-50 bg-[var(--bg-header)] backdrop-blur-md border-b border-[var(--border-main)] px-4 py-3 flex justify-between items-center shadow-md">
-      <div className="flex items-center gap-2">
-        <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent-crimson)] shadow-[0_0_8px_var(--accent-crimson)] animate-pulse"></div>
-        <span className="font-['Cinzel'] font-bold theme-title text-sm sm:text-base tracking-wide">
-          Aurghyadip Kundu
-        </span>
+    <header className="mobile-bar lg:hidden sticky top-0 z-50 px-4 py-3 flex justify-between items-center gap-3">
+      <div className="min-w-0">
+        <span className="block font-heading font-bold theme-title text-base leading-none">Aurghyadip Kundu</span>
+        <span className="block font-mono text-[9px] theme-muted uppercase tracking-widest mt-1">Academic portfolio</span>
       </div>
-
       <div className="flex items-center gap-2">
-        <ThemeToggle theme={theme} onThemeChange={onThemeChange} />
-        
-        <button 
-          onClick={toggleMenu} 
-          aria-label="Toggle Navigation Menu"
-          className="bg-[var(--bg-card)] border border-[var(--border-main)] text-[var(--accent-crimson)] px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-mono transition-all duration-200 active:scale-95 cursor-pointer shadow-sm"
+        <div className="w-28"><ThemeToggle theme={theme} onThemeChange={onThemeChange} /></div>
+        <button
+          onClick={toggleMenu}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
+          className="dossier-action px-3"
         >
-          {isOpen ? <X size={14} /> : <Menu size={14} />}
-          <span>{isOpen ? 'Close' : 'Syllabus'}</span>
+          {isOpen ? <X size={15} /> : <Menu size={15} />}
+          <span className="sr-only">{isOpen ? 'Close' : 'Index'}</span>
         </button>
       </div>
     </header>

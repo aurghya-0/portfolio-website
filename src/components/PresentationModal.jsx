@@ -55,7 +55,7 @@ export default function PresentationModal({ isOpen, onClose, theme, onThemeChang
         <div className="glass-card p-4 sm:p-5 rounded-3xl border-2 border-[var(--accent-crimson)]/50 bg-[var(--bg-card)]/90 backdrop-blur-xl shadow-2xl flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
           {/* Speaker Avatar Frame */}
           <div className="relative shrink-0">
-            <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-r from-[var(--accent-crimson)] via-purple-500 to-[var(--accent-gold)] opacity-70 blur-md animate-pulse-glow"></div>
+            <div className="absolute -inset-1.5 rounded-sm border border-[var(--accent-crimson)]/50"></div>
             <img
               src={AUTHOR_INFO.avatarUrl}
               alt={AUTHOR_INFO.name}
@@ -73,7 +73,7 @@ export default function PresentationModal({ isOpen, onClose, theme, onThemeChang
               <Tv size={12} className="text-[var(--accent-gold)]" />
               <span>KEYNOTE SPEAKER & EDUCATOR</span>
             </div>
-            <h1 className="font-['Cinzel'] font-extrabold text-2xl sm:text-3xl lg:text-4xl bg-gradient-to-r from-[var(--text-title)] via-[var(--accent-crimson)] to-[var(--accent-gold)] bg-clip-text text-transparent tracking-tight leading-tight drop-shadow-md">
+            <h1 className="font-bold text-2xl sm:text-3xl lg:text-4xl theme-title leading-tight">
               {AUTHOR_INFO.name}
             </h1>
             <p className="text-xs sm:text-sm font-semibold theme-crimson font-mono">

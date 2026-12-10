@@ -4,15 +4,11 @@ import { Package, ExternalLink, FolderGit2 } from 'lucide-react';
 
 export default function OpenSourceSection() {
   return (
-    <section id="opensource" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Open Source & Projects</span>
+    <section id="opensource" className="portfolio-section">
+      <div className="section-head">
+        <h2>Open source & selected projects</h2>
+        <p className="section-note">Published tools, teaching infrastructure, and projects that translate research and pedagogy into working software.</p>
       </div>
-
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
-        Open Source Contributions & Personal Projects
-      </h2>
 
       <div className="mb-10">
         <div className="font-mono text-xs tracking-wider uppercase text-[var(--accent-gold)] pb-2 mb-4 border-b border-[var(--border-main)] flex items-center gap-2 font-semibold">

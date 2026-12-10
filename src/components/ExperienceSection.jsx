@@ -4,16 +4,11 @@ import { Briefcase, Building, CheckCircle2 } from 'lucide-react';
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Career History</span>
+    <section id="experience" className="portfolio-section">
+      <div className="section-head">
+        <h2>Academic appointments & industry experience</h2>
+        <p className="section-note">A chronological record of teaching, academic coordination, and applied industry work.</p>
       </div>
-
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-10 tracking-tight">
-        Academic Appointments & Industry Experience
-      </h2>
 
       {/* Timeline */}
       <div className="relative pl-6 border-l-2 border-[var(--border-main)] space-y-9 ml-2">

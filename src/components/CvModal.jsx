@@ -10,7 +10,7 @@ export default function CvModal({ isOpen, onClose }) {
       {/* Backdrop click to close */}
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-4xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col my-auto border-t-4 border-t-[var(--accent-crimson)]">
+      <div className="relative w-full max-w-4xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-sm shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col my-auto">
         {/* Top Control Bar */}
         <div className="px-6 py-3.5 border-b border-[var(--border-main)] bg-[var(--bg-input)] flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 font-mono text-xs font-bold theme-title">

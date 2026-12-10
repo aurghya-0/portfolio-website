@@ -42,13 +42,10 @@ export default function SyncTaskPrivacyApp() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] font-sans relative selection:bg-purple-500 selection:text-white transition-colors duration-300">
+    <div className="product-page privacy-page min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] font-sans relative selection:bg-[var(--accent-crimson)] selection:text-white transition-colors duration-300">
       {/* Background Grid Pattern */}
       <div className="bg-grid-pattern fixed inset-0 pointer-events-none opacity-60"></div>
       
-      {/* Glow Orb */}
-      <div className="fixed top-20 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
       {/* Header Bar */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--bg-header)] border-b border-[var(--border-main)] transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -305,7 +302,7 @@ export default function SyncTaskPrivacyApp() {
           </section>
 
           {/* Section 8 - Contact */}
-          <section className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-purple-900/20 to-indigo-900/20 border border-purple-500/30">
+          <section className="p-6 sm:p-8 rounded-sm bg-[var(--bg-surface)] border border-[var(--border-main)]">
             <h2 className="text-xl font-bold theme-title mb-4 flex items-center gap-2">
               <Mail className="w-5 h-5 text-purple-400" /> Contact Developer
             </h2>

@@ -15,16 +15,11 @@ export default function ToolkitSection() {
   );
 
   return (
-    <section id="toolkit" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Qualifications & Toolkit</span>
+    <section id="toolkit" className="portfolio-section">
+      <div className="section-head">
+        <h2>Qualifications & technical stack</h2>
+        <p className="section-note">Academic credentials paired with the languages, platforms, and research tools used across teaching and development.</p>
       </div>
-
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
-        Academic Degrees & Technical Stack
-      </h2>
 
       <div className="space-y-12">
         {/* Top Block: Degrees & Credentials (Horizontal 2-Card Grid) */}
@@ -36,7 +31,7 @@ export default function ToolkitSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {EDUCATION.map((edu, idx) => (
-              <div key={idx} className="glass-card p-6 rounded-2xl border-l-4 border-l-[var(--accent-crimson)] flex flex-col justify-between space-y-3.5 transition-all hover:-translate-y-1">
+              <div key={idx} className="glass-card p-6 rounded-2xl border border-[var(--border-main)] flex flex-col justify-between space-y-3.5 transition-all hover:-translate-y-1">
                 <div className="space-y-2">
                   <h3 className="font-semibold text-base sm:text-lg theme-title leading-snug">
                     {edu.degree}
@@ -83,7 +78,7 @@ export default function ToolkitSection() {
                 className={`
                   px-3.5 py-1.5 rounded-xl font-mono text-xs transition-all duration-200 cursor-pointer shadow-sm
                   ${selectedGroup === cat.id
-                    ? 'bg-gradient-to-r from-[var(--accent-crimson)] to-purple-600 text-white font-bold'
+                    ? 'bg-[var(--accent-crimson)] text-white font-bold'
                     : 'bg-[var(--bg-card)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]'}
                 `}
               >

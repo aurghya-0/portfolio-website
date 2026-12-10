@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import MobileHeader from './components/MobileHeader';
 import SidebarNav from './components/SidebarNav';
 import HeroSection from './components/HeroSection';
@@ -30,6 +30,7 @@ export default function App() {
   const [isCvOpen, setIsCvOpen] = useState(false);
   const [isPresentationOpen, setIsPresentationOpen] = useState(false);
   const [transitionState, setTransitionState] = useState({ active: false, message: '' });
+  const toastTimer = useRef(null);
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'system';
   });
@@ -88,11 +89,14 @@ export default function App() {
   };
 
   const triggerToast = (msg) => {
+    window.clearTimeout(toastTimer.current);
     setToastMessage(msg);
-    setTimeout(() => {
+    toastTimer.current = window.setTimeout(() => {
       setToastMessage('');
     }, 3000);
   };
+
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -118,7 +122,7 @@ export default function App() {
     <div className="app-container relative">
       <PageTransitionCurtain isTransitioning={transitionState.active} message={transitionState.message} />
       <ScrollProgress />
-      <div className="bg-grid-pattern fixed inset-0 pointer-events-none"></div>
+      <div className="bg-grid-pattern fixed inset-0 pointer-events-none" aria-hidden="true"></div>
 
       <MobileHeader 
         isOpen={isMenuOpen} 

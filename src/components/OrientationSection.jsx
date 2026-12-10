@@ -14,22 +14,17 @@ export default function OrientationSection() {
   };
 
   return (
-    <section className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
+    <section className="portfolio-section">
       {/* Header Block Split into 2 Balanced Columns */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start mb-10">
         {/* Left Column: Title & Mission */}
         <div className="space-y-3.5">
-          <div>
-            <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-2 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-              <span>Orientation & Overview</span>
-            </div>
-            <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title tracking-tight">
-              Academic Profile & Research Pillars
-            </h2>
+          <div className="section-head">
+            <h2>Academic profile & research pillars</h2>
+            <p className="section-note">A practice spanning applied AI, high-performance computing, software engineering, and outcome-based education.</p>
           </div>
 
-          <p className="text-base sm:text-lg theme-title leading-relaxed font-semibold font-sans border-l-2 border-[var(--accent-crimson)] pl-3.5">
+          <p className="text-base sm:text-lg theme-title leading-relaxed font-semibold font-sans">
             My academic mission sits at the intersection of high-performance computing, open-source software engineering, and applied artificial intelligence—bridging theoretical computer science with maintainable, real-world systems.
           </p>
 

@@ -30,16 +30,11 @@ export default function LeadershipSection() {
   );
 
   return (
-    <section id="leadership" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Institutional Governance & Service</span>
+    <section id="leadership" className="portfolio-section">
+      <div className="section-head">
+        <h2>Institutional service & leadership</h2>
+        <p className="section-note">Quality assurance, laboratory development, committee work, and student-community mentorship.</p>
       </div>
-
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-6 tracking-tight">
-        Academic Committees & Service Leadership
-      </h2>
 
       {/* Category Filter Pills */}
       <div className="flex flex-wrap gap-2 mb-6">

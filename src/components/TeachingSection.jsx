@@ -4,16 +4,11 @@ import { BookOpenCheck, ExternalLink } from 'lucide-react';
 
 export default function TeachingSection({ onSelectCourse }) {
   return (
-    <section id="teaching" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Teaching & Pedagogy</span>
+    <section id="teaching" className="portfolio-section">
+      <div className="section-head">
+        <h2>Teaching & curriculum design</h2>
+        <p className="section-note">Course offerings built around applied foundations, structured outcomes, and production-grade practice.</p>
       </div>
-
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
-        Course Offerings & Curriculum Design
-      </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {COURSES.map((course, idx) => (
