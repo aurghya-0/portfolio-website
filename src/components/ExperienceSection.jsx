@@ -11,7 +11,7 @@ export default function ExperienceSection() {
         <span>Career History</span>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-10 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-10 tracking-tight">
         Academic Appointments & Industry Experience
       </h2>
 
@@ -29,7 +29,7 @@ export default function ExperienceSection() {
             </div>
 
             {/* Role Title */}
-            <h3 className="font-['Newsreader'] text-xl font-semibold theme-title mb-0.5 group-hover:text-[var(--accent-crimson)] transition-colors">
+            <h3 className="font-serif text-xl font-semibold theme-title mb-0.5 group-hover:text-[var(--accent-crimson)] transition-colors">
               {exp.role}
             </h3>
 

@@ -92,7 +92,7 @@ END:VCARD`;
         {/* Decorative Glow Orb */}
         <div className="absolute -bottom-20 -right-20 w-72 h-72 bg-[var(--glow-orb)] rounded-full blur-3xl pointer-events-none" />
 
-        <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-3 tracking-tight">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-3 tracking-tight">
           Office Hours & Academic Inquiries
         </h2>
         <p className="text-xs sm:text-sm theme-body max-w-2xl mb-6 leading-relaxed">
@@ -167,7 +167,7 @@ END:VCARD`;
 
         {/* Tally Embedded Form Container */}
         <div ref={formRef} className="bg-[var(--bg-card)] p-4 sm:p-6 rounded-xl border border-[var(--border-main)] mb-6 overflow-hidden shadow-sm">
-          <h3 className="font-['Cinzel'] text-base font-semibold theme-title mb-4 flex items-center gap-2">
+          <h3 className="font-display text-base font-semibold theme-title mb-4 flex items-center gap-2">
             <MessageSquare size={15} className="text-[var(--accent-crimson)]" aria-hidden="true" />
             <span>Send a Message</span>
           </h3>

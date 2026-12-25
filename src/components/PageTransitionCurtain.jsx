@@ -23,7 +23,7 @@ export default function PageTransitionCurtain({ isTransitioning, message = "Load
         </div>
 
         <div className="space-y-1">
-          <h3 className="font-['Cinzel'] font-bold text-xl sm:text-2xl theme-title tracking-tight">{message}</h3>
+          <h3 className="font-display font-bold text-xl sm:text-2xl theme-title tracking-tight">{message}</h3>
           <p className="text-xs font-mono theme-crimson">Aurghyadip Kundu · Academic Portfolio</p>
         </div>
       </div>

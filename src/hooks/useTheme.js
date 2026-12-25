@@ -4,10 +4,10 @@ const STORAGE_KEY = 'theme';
 
 export function applyTheme(theme) {
   const root = document.documentElement;
-  root.classList.remove('dark', 'light', 'sepia');
+  root.classList.remove('dark', 'light', 'theme-sepia');
 
   if (theme === 'sepia') {
-    root.classList.add('sepia');
+    root.classList.add('theme-sepia');
   } else if (theme === 'light') {
     root.classList.add('light');
   } else if (theme === 'dark') {

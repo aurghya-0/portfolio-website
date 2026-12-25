@@ -117,7 +117,7 @@ export default function CoursewareApp() {
               <span>ACADEMIC COURSEWARE & LABORATORY PORTALS</span>
             </div>
 
-            <h1 className="font-['Cinzel'] font-extrabold text-3xl sm:text-4xl lg:text-5xl theme-title tracking-tight leading-tight">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl theme-title tracking-tight leading-tight">
               Coursework Mini-Websites & Interactive Labs
             </h1>
 
@@ -158,7 +158,7 @@ export default function CoursewareApp() {
                 placeholder="Search portals, codes..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-10 pr-16 py-2.5 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] focus:border-[var(--accent-crimson)] theme-title text-xs font-mono transition-all shadow-xs"
+                className="w-full pl-10 pr-16 py-2.5 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] focus:border-[var(--accent-crimson)] theme-title text-xs font-mono placeholder:text-[var(--text-subtle)] transition-all shadow-xs"
               />
               {query && (
                 <button
@@ -213,7 +213,7 @@ export default function CoursewareApp() {
                 </div>
 
                 {/* Title & Subtitle */}
-                <h2 className="font-['Cinzel'] font-bold text-xl sm:text-2xl theme-title mb-1.5 group-hover:text-[var(--accent-crimson)] transition-colors leading-tight">
+                <h2 className="font-display font-bold text-xl sm:text-2xl theme-title mb-1.5 group-hover:text-[var(--accent-crimson)] transition-colors leading-tight">
                   {site.title}
                 </h2>
                 <p className="text-xs sm:text-sm font-mono text-[var(--accent-crimson)] mb-4 font-semibold">

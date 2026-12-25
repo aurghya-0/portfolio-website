@@ -37,7 +37,7 @@ export default function CoursewareIframeModal({ site, onClose }) {
               <Monitor size={16} />
             </div>
             <div className="truncate">
-              <h3 id="preview-modal-title" className="font-['Cinzel'] font-bold text-sm sm:text-base theme-title truncate leading-tight">
+              <h3 id="preview-modal-title" className="font-display font-bold text-sm sm:text-base theme-title truncate leading-tight">
                 {site.title}
               </h3>
               <p className="text-xs font-mono text-[var(--accent-gold)] truncate">

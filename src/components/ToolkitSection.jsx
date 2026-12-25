@@ -24,7 +24,7 @@ export default function ToolkitSection() {
         <span>Qualifications & Toolkit</span>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
         Academic Degrees & Technical Stack
       </h2>
 

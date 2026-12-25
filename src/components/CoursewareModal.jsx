@@ -61,7 +61,7 @@ export default function CoursewareModal({ site, onClose }) {
             <span className="text-xs font-mono text-[var(--accent-crimson)] font-bold uppercase tracking-widest block mb-1">
               {site.badge}
             </span>
-            <h2 id="courseware-modal-title" className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title leading-tight mb-2">
+            <h2 id="courseware-modal-title" className="font-display text-2xl sm:text-3xl font-bold theme-title leading-tight mb-2">
               {site.title}
             </h2>
             <p className="text-sm font-mono text-[var(--accent-gold)] font-semibold">

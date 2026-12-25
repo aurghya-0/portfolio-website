@@ -38,7 +38,7 @@ export default function PublicationCard({ pub, onCopyBibtex }) {
       </div>
 
       {/* Paper Title */}
-      <h3 className="font-['Newsreader'] text-xl sm:text-2xl font-semibold theme-title mb-2 leading-snug">
+      <h3 className="font-serif text-xl sm:text-2xl font-semibold theme-title mb-2 leading-snug">
         {pub.title}
       </h3>
 

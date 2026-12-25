@@ -1,6 +1,6 @@
 # Aurghyadip Kundu — Academic & Faculty Portfolio (React + Vite)
 
-A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor in the Department of Engineering, Science and Humanities at VIT Pune. Built with **React 18**, **Vite**, and styled with an **Academic Syllabus** layout and **Royal Amethyst & Electric Violet** theming across dark, light, and sepia modes.
+A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor in the Department of Engineering, Science and Humanities at VIT Pune. Built with **React 18**, **Vite**, and styled with an **Academic Syllabus** layout and a **Midnight Herbarium & Pressed Sage** theming family across dark, light, and sepia modes.
 
 ---
 
@@ -17,7 +17,7 @@ A modern, high-performance, single-page academic portfolio application for **Aur
 - **Institutional Leadership & Service (`LeadershipSection`)**: Faculty advisory, CodeNEST club mentorship, Open Source Student Developers Club, and NVIDIA Jetson Lab governance.
 - **Toolkit & Qualifications (`ToolkitSection`)**: Matrix of technical competencies (CUDA, OpenMP, MPI, Python, C/C++) and academic degrees (M.Tech CSE, B.Tech CSE).
 - **Office Hours & Direct Inquiry Form (`ContactSection`)**: Direct email/social cards and interactive contact form with mail client fallback.
-- **Themeable Academic Aesthetics**: Typography with Google Fonts (*Cinzel*, *Newsreader*, *Inter*, *JetBrains Mono*), Lucide React and inline brand SVG icons, dark/light/sepia themes applied before first paint, and reduced-motion support.
+- **Themeable Academic Aesthetics**: Typography with Google Fonts (*Bodoni Moda*, *Spectral*, *Hanken Grotesk*, *Azeret Mono*), Lucide React and inline brand SVG icons, dark/light/sepia themes applied before first paint, and reduced-motion support.
 
 ---
 

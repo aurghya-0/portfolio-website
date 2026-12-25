@@ -10,7 +10,7 @@ export default function OpenSourceSection() {
         <span>Open Source & Projects</span>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
         Open Source Contributions & Personal Projects
       </h2>
 
@@ -34,7 +34,7 @@ export default function OpenSourceSection() {
                   <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
                     {item.platform} · {item.year}
                   </div>
-                  <h3 className="font-['Newsreader'] text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
+                  <h3 className="font-serif text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
                     {item.name}
                   </h3>
                 </div>
@@ -74,7 +74,7 @@ export default function OpenSourceSection() {
                     <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
                       {project.period}
                     </div>
-                    <h3 className="font-['Newsreader'] text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
+                    <h3 className="font-serif text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
                       {project.name}
                     </h3>
                   </div>

@@ -11,7 +11,7 @@ export default function TeachingSection({ onSelectCourse }) {
         <span>Teaching & Pedagogy</span>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
         Course Offerings & Curriculum Design
       </h2>
 
@@ -42,7 +42,7 @@ export default function TeachingSection({ onSelectCourse }) {
                 </button>
               </div>
 
-              <h3 className="font-['Newsreader'] text-lg sm:text-xl font-semibold theme-title mb-2.5 group-hover:text-[var(--accent-crimson)] transition-colors flex items-center justify-between">
+              <h3 className="font-serif text-lg sm:text-xl font-semibold theme-title mb-2.5 group-hover:text-[var(--accent-crimson)] transition-colors flex items-center justify-between">
                 <span>{course.name}</span>
               </h3>
 

@@ -87,7 +87,7 @@ export default function PresentationModal({ isOpen, onClose, theme, onThemeChang
               <Tv size={12} className="text-[var(--accent-gold)]" aria-hidden="true" />
               <span>KEYNOTE SPEAKER &amp; EDUCATOR</span>
             </div>
-            <h2 className="font-['Cinzel'] font-extrabold text-2xl sm:text-3xl lg:text-4xl theme-title tracking-tight leading-tight drop-shadow-md">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl theme-title tracking-tight leading-tight drop-shadow-md">
               {AUTHOR_INFO.name}
             </h2>
             <p className="text-xs sm:text-sm font-semibold theme-crimson font-mono">

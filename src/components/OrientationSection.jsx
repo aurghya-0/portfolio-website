@@ -24,7 +24,7 @@ export default function OrientationSection() {
               <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
               <span>Orientation & Overview</span>
             </div>
-            <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title tracking-tight">
               Academic Profile & Research Pillars
             </h2>
           </div>

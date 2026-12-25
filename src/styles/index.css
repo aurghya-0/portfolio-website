@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-heading: 'Cinzel', 'Newsreader', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-heading: 'Bodoni Moda', 'Spectral', Georgia, serif;
+  --font-display: 'Bodoni Moda', 'Spectral', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -16,106 +17,106 @@
     scrollbar-width: none;
   }
 
-  /* Dark Mode (Royal Amethyst & Electric Violet) */
+  /* Dark Mode (Midnight Herbarium & Jade Brass) */
   html.dark {
-    --bg-page: #0b0713;
-    --bg-surface: #1a102c;
-    --bg-header: rgba(11, 7, 19, 0.94);
-    --bg-sidebar: rgba(11, 7, 19, 0.97);
-    --bg-card: rgba(26, 17, 43, 0.75);
-    --bg-card-hover: rgba(38, 25, 61, 0.88);
-    --bg-input: #130a21;
-    --bg-tag: rgba(168, 85, 247, 0.14);
-    --bg-code: #07030d;
-    
-    --border-main: rgba(168, 85, 247, 0.2);
-    --border-hover: rgba(168, 85, 247, 0.55);
+    --bg-page: #0b1310;
+    --bg-surface: #13211b;
+    --bg-header: rgba(11, 19, 16, 0.94);
+    --bg-sidebar: rgba(11, 19, 16, 0.97);
+    --bg-card: rgba(20, 33, 27, 0.78);
+    --bg-card-hover: rgba(28, 46, 38, 0.9);
+    --bg-input: #0f1a15;
+    --bg-tag: rgba(111, 214, 180, 0.14);
+    --bg-code: #050b08;
+
+    --border-main: rgba(120, 200, 172, 0.2);
+    --border-hover: rgba(120, 200, 172, 0.55);
     --border-subtle: rgba(255, 255, 255, 0.08);
 
-    --text-title: #ffffff;
-    --text-heading: #f5f3ff;
-    --text-body: #e2e8f0;
-    --text-muted: #a78bfa;
-    --text-subtle: #a78bfa;
-    
-    --accent-crimson: #c084fc;
-    --accent-gold: #38bdf8;
-    --accent-blue: #818cf8;
-    --accent-solid: #7c3aed;
-    --accent-solid-end: #be123c;
+    --text-title: #f7fbf8;
+    --text-heading: #e9f4ee;
+    --text-body: #cfded7;
+    --text-muted: #93b6a8;
+    --text-subtle: #8aa99d;
+
+    --accent-crimson: #6fe0bd;
+    --accent-gold: #f0b45f;
+    --accent-blue: #7fd3f0;
+    --accent-solid: #0f6e5a;
+    --accent-solid-end: #11836b;
     --accent-solid-ink: #ffffff;
 
-    --grid-line: rgba(168, 85, 247, 0.04);
-    --glow-orb: rgba(168, 85, 247, 0.18);
+    --grid-line: rgba(111, 224, 189, 0.045);
+    --glow-orb: rgba(111, 224, 189, 0.16);
     --shadow-card: rgba(0, 0, 0, 0.65);
   }
 
-  /* Light Mode (Ivory Lavender & Royal Violet) */
+  /* Light Mode (Pressed Sage & Burnt Amber) */
   html.light {
-    --bg-page: #fbf8ff;
+    --bg-page: #f3f4ee;
     --bg-surface: #ffffff;
-    --bg-header: rgba(251, 248, 255, 0.95);
-    --bg-sidebar: rgba(251, 248, 255, 0.98);
+    --bg-header: rgba(243, 244, 238, 0.95);
+    --bg-sidebar: rgba(243, 244, 238, 0.98);
     --bg-card: #ffffff;
-    --bg-card-hover: #faf5ff;
+    --bg-card-hover: #eff6f1;
     --bg-input: #ffffff;
-    --bg-tag: rgba(147, 51, 234, 0.09);
-    --bg-code: #1e1035;
-    
-    --border-main: rgba(147, 51, 234, 0.18);
-    --border-hover: rgba(147, 51, 234, 0.5);
+    --bg-tag: rgba(15, 92, 77, 0.09);
+    --bg-code: #11231d;
+
+    --border-main: rgba(15, 92, 77, 0.2);
+    --border-hover: rgba(15, 92, 77, 0.55);
     --border-subtle: rgba(0, 0, 0, 0.08);
 
-    --text-title: #1e1035;
-    --text-heading: #2e105a;
-    --text-body: #3b295a;
-    --text-muted: #6b46c1;
-    --text-subtle: #7c3aed;
-    
-    --accent-crimson: #7e22ce;
-    --accent-gold: #075985;
-    --accent-blue: #4f46e5;
-    --accent-solid: #7e22ce;
-    --accent-solid-end: #be123c;
+    --text-title: #0f1f1a;
+    --text-heading: #143a2f;
+    --text-body: #364a43;
+    --text-muted: #4a6a5e;
+    --text-subtle: #4a6a5e;
+
+    --accent-crimson: #0e5f4e;
+    --accent-gold: #8a4b10;
+    --accent-blue: #1d5a8a;
+    --accent-solid: #0e5f4e;
+    --accent-solid-end: #0c7259;
     --accent-solid-ink: #ffffff;
 
-    --grid-line: rgba(147, 51, 234, 0.035);
-    --glow-orb: rgba(147, 51, 234, 0.07);
-    --shadow-card: rgba(126, 34, 206, 0.08);
+    --grid-line: rgba(15, 92, 77, 0.045);
+    --glow-orb: rgba(15, 92, 77, 0.07);
+    --shadow-card: rgba(15, 60, 45, 0.1);
   }
 
-  /* Sepia Academic Paper Mode (Vintage Plum & Warm Parchment) */
-  html.sepia {
-    --bg-page: #fcf6ea;
-    --bg-surface: #f8efe0;
-    --bg-header: rgba(252, 246, 234, 0.95);
-    --bg-sidebar: rgba(252, 246, 234, 0.98);
-    --bg-card: #f5ebd9;
-    --bg-card-hover: #efe2cc;
-    --bg-input: #f8efe0;
-    --bg-tag: rgba(126, 34, 206, 0.12);
-    --bg-code: #321927;
-    
-    --border-main: rgba(126, 34, 206, 0.22);
-    --border-hover: rgba(126, 34, 206, 0.55);
-    --border-subtle: rgba(70, 20, 110, 0.12);
+  /* Sepia Academic Paper Mode (Tobacco Ledger & Pine) */
+  html.theme-sepia {
+    --bg-page: #f5eddb;
+    --bg-surface: #faf4e4;
+    --bg-header: rgba(245, 237, 219, 0.95);
+    --bg-sidebar: rgba(245, 237, 219, 0.98);
+    --bg-card: #fcf6e8;
+    --bg-card-hover: #f3e9d3;
+    --bg-input: #fdf9ee;
+    --bg-tag: rgba(64, 98, 70, 0.14);
+    --bg-code: #232019;
 
-    --text-title: #281226;
-    --text-heading: #3a1a38;
-    --text-body: #4a2747;
-    --text-muted: #784874;
-    --text-subtle: #784874;
-    
-    --accent-crimson: #7e22ce;
-    --accent-gold: #075985;
-    --accent-blue: #4338ca;
-    --accent-solid: #7e22ce;
-    --accent-solid-end: #be123c;
+    --border-main: rgba(64, 98, 70, 0.28);
+    --border-hover: rgba(47, 93, 80, 0.55);
+    --border-subtle: rgba(70, 55, 30, 0.12);
+
+    --text-title: #261f14;
+    --text-heading: #33281a;
+    --text-body: #45382a;
+    --text-muted: #655343;
+    --text-subtle: #655343;
+
+    --accent-crimson: #2f5d50;
+    --accent-gold: #8a4a12;
+    --accent-blue: #3a5d7a;
+    --accent-solid: #2f5d50;
+    --accent-solid-end: #236b57;
     --accent-solid-ink: #ffffff;
 
-    --grid-line: rgba(126, 34, 206, 0.04);
-    --glow-orb: rgba(126, 34, 206, 0.08);
-    --shadow-card: rgba(74, 25, 70, 0.12);
+    --grid-line: rgba(47, 93, 80, 0.05);
+    --glow-orb: rgba(47, 93, 80, 0.08);
+    --shadow-card: rgba(70, 55, 30, 0.14);
   }
 
   html {

@@ -34,7 +34,7 @@ export default function PublicationsSection({ onCopyBibtex }) {
         <span>Scholarly Output & Research</span>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-6 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-6 tracking-tight">
         Research Publications & Preprints
       </h2>
 

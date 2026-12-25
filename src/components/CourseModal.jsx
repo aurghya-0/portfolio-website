@@ -33,7 +33,7 @@ export default function CourseModal({ course, onClose }) {
               </span>
               <span>{course.level || 'Core Course'}</span>
             </div>
-            <h3 id="course-modal-title" className="font-['Cinzel'] text-xl sm:text-2xl font-bold theme-title tracking-tight">
+            <h3 id="course-modal-title" className="font-display text-xl sm:text-2xl font-bold theme-title tracking-tight">
               {course.name}
             </h3>
           </div>

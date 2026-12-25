@@ -24,8 +24,8 @@ export default function SyncTaskPrivacyApp() {
   useEffect(() => {
     const root = document.documentElement;
     const applyTheme = () => {
-      root.classList.remove('dark', 'light', 'sepia');
-      if (theme === 'sepia') root.classList.add('sepia');
+      root.classList.remove('dark', 'light', 'theme-sepia');
+      if (theme === 'sepia') root.classList.add('theme-sepia');
       else if (theme === 'light') root.classList.add('light');
       else if (theme === 'dark') root.classList.add('dark');
       else {

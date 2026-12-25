@@ -111,11 +111,11 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation, onOpenCv
           </div>
 
           {/* Name & Title */}
-          <h1 className="font-['Cinzel'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight theme-title mb-2 drop-shadow-sm leading-tight">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight theme-title mb-2 drop-shadow-sm leading-tight">
             {AUTHOR_INFO.name}
           </h1>
 
-          <p className="font-['Newsreader'] italic text-lg sm:text-xl text-[var(--accent-crimson)] font-medium mb-5 leading-snug">
+          <p className="font-serif italic text-lg sm:text-xl text-[var(--accent-crimson)] font-medium mb-5 leading-snug">
             {AUTHOR_INFO.tagline}
           </p>
 

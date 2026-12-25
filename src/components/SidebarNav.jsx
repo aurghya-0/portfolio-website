@@ -82,7 +82,7 @@ export default function SidebarNav({ activeSection, isOpen, closeMenu, theme, on
                 <BookOpen size={13} className="text-[var(--accent-crimson)]" aria-hidden="true" />
                 {AUTHOR_INFO.department}
               </span>
-              <div className="font-['Cinzel'] text-xl font-bold theme-title tracking-tight">
+              <div className="font-display text-xl font-bold theme-title tracking-tight">
                 {AUTHOR_INFO.name}
               </div>
             </div>

@@ -55,10 +55,10 @@ export default function CvModal({ isOpen, onClose }) {
                 onError={(e) => { e.currentTarget.src = "/profile.jpg"; }}
               />
               <div>
-                <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-1 tracking-tight">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-1 tracking-tight">
                   {AUTHOR_INFO.name}
                 </h2>
-                <p className="font-['Newsreader'] italic text-base theme-crimson font-medium mb-1">
+                <p className="font-serif italic text-base theme-crimson font-medium mb-1">
                   {AUTHOR_INFO.role} · {AUTHOR_INFO.department}
                 </p>
                 <p className="theme-muted font-medium text-xs">

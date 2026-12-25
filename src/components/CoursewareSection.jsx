@@ -41,7 +41,7 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
         </div>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-3 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-3 tracking-tight">
         Coursework Mini-Websites & Laboratory Portals
       </h2>
 
@@ -88,7 +88,7 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
               </div>
 
               {/* Title & Subtitle */}
-              <h3 className="font-['Cinzel'] font-bold text-base sm:text-lg theme-title mb-0.5 group-hover:text-[var(--accent-crimson)] transition-colors leading-tight">
+              <h3 className="font-display font-bold text-base sm:text-lg theme-title mb-0.5 group-hover:text-[var(--accent-crimson)] transition-colors leading-tight">
                 {site.title}
               </h3>
               <p className="text-xs sm:text-xs font-mono text-[var(--accent-crimson)] mb-2.5 font-semibold">
@@ -113,7 +113,7 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
             </div>
 
             {/* Action Footer Buttons */}
-            <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
+            <div className="pt-3 border-t border-[var(--border-main)] flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <a
                   href={site.liveUrl}

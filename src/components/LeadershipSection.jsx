@@ -38,7 +38,7 @@ export default function LeadershipSection() {
         <span>Institutional Governance & Service</span>
       </div>
 
-      <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-6 tracking-tight">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-6 tracking-tight">
         Academic Committees & Service Leadership
       </h2>
 
@@ -80,7 +80,7 @@ export default function LeadershipSection() {
                 </span>
               </div>
 
-              <h3 className="font-['Newsreader'] text-xl font-semibold theme-title mb-1 group-hover:text-[var(--accent-crimson)] transition-colors">
+              <h3 className="font-serif text-xl font-semibold theme-title mb-1 group-hover:text-[var(--accent-crimson)] transition-colors">
                 {item.title}
               </h3>
 
