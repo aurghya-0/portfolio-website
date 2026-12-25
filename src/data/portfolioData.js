@@ -579,6 +579,27 @@ export const PROJECTS = [
     url: "https://github.com/aurghya-0/typstcode"
   },
   {
+    name: "au-terminal",
+    period: "2026 — Present",
+    type: "Personal Project",
+    desc: "Cross-platform terminal emulator written in Rust with a headless terminal core, a custom PTY layer (ConPTY on Windows, openpty/fork on Unix), and GPU-accelerated wgpu rendering.",
+    url: "https://github.com/aurghya-0/au-terminal"
+  },
+  {
+    name: "FolderSorter",
+    period: "2026 — Present",
+    type: "Personal Project",
+    desc: "Cross-platform Rust command-line tool that organizes a folder by month/year and file type, with interactive previews, replayable JSON plans, undo journaling, and SHA-256 duplicate handling.",
+    url: "https://github.com/aurghya-0/foldersorter"
+  },
+  {
+    name: "VSHMS — Hospital Management System",
+    period: "2026 — Present",
+    type: "Personal Project",
+    desc: "Offline-first hospital management system for small Indian hospitals (5–50 beds), running on a single PC with optional LAN or cloud-relay sync.",
+    url: "https://github.com/aurghya-0/vshms"
+  },
+  {
     name: "Android Based Smart Automated Library Management System",
     period: "Jun 2017 — Aug 2018",
     type: "Calcutta Institute of Engineering & Management",
