@@ -24,3 +24,6 @@ dist-ssr/
 *.sln
 *.sw?
 *Zone.Identifier
+
+# Local tool directory (symlink mirror of .agents/skills)
+.claude/
