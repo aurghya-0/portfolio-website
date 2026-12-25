@@ -1,21 +1,49 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AUTHOR_INFO } from '../data/portfolioData';
 import { Mail, MessageSquare } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, XIcon, InstagramIcon } from './BrandIcons';
 
 export default function ContactSection() {
-  useEffect(() => {
-    // Dynamically load Tally embed script for auto-height scaling
-    const scriptUrl = "https://tally.so/widgets/embed.js";
-    const existingScript = document.querySelector(`script[src="${scriptUrl}"]`);
+  const formRef = useRef(null);
 
-    if (!existingScript) {
-      const script = document.createElement("script");
-      script.src = scriptUrl;
-      script.async = true;
-      document.body.appendChild(script);
-    } else if (window.Tally) {
-      window.Tally.loadEmbeds();
+  useEffect(() => {
+    // Load the Tally embed script only when the contact form approaches the viewport.
+    const target = formRef.current;
+    if (!target) return;
+
+    let cancelled = false;
+    const scriptUrl = "https://tally.so/widgets/embed.js";
+
+    const loadTally = () => {
+      if (cancelled) return;
+      const existingScript = document.querySelector(`script[src="${scriptUrl}"]`);
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = scriptUrl;
+        script.async = true;
+        document.body.appendChild(script);
+      } else if (window.Tally) {
+        window.Tally.loadEmbeds();
+      }
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      loadTally();
+      return;
     }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        loadTally();
+      }
+    }, { rootMargin: '300px 0px' });
+
+    observer.observe(target);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, []);
 
   const handleDownloadVCard = () => {
@@ -77,9 +105,9 @@ END:VCARD`;
             href={`mailto:${AUTHOR_INFO.email}`} 
             className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
           >
-            <Mail className="w-4 h-4 text-[var(--accent-crimson)] shrink-0 group-hover:scale-110 transition-transform" />
+            <Mail className="w-4 h-4 text-[var(--accent-crimson)] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true" />
             <div className="min-w-0">
-              <span className="block font-mono text-[9px] uppercase theme-muted tracking-wider">Email</span>
+              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">Email</span>
               <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">adkundu</span>
             </div>
           </a>
@@ -90,9 +118,9 @@ END:VCARD`;
             rel="noopener noreferrer" 
             className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
           >
-            <i className="fa-brands fa-linkedin text-base text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform"></i>
+            <LinkedinIcon size={16} className="text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform" />
             <div className="min-w-0">
-              <span className="block font-mono text-[9px] uppercase theme-muted tracking-wider">LinkedIn</span>
+              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">LinkedIn</span>
               <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghyadip</span>
             </div>
           </a>
@@ -103,9 +131,9 @@ END:VCARD`;
             rel="noopener noreferrer" 
             className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
           >
-            <i className="fa-brands fa-github text-base text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform"></i>
+            <GithubIcon size={16} className="text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform" />
             <div className="min-w-0">
-              <span className="block font-mono text-[9px] uppercase theme-muted tracking-wider">GitHub</span>
+              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">GitHub</span>
               <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghya-0</span>
             </div>
           </a>
@@ -116,9 +144,9 @@ END:VCARD`;
             rel="noopener noreferrer" 
             className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
           >
-            <i className="fa-brands fa-x-twitter text-base text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform"></i>
+            <XIcon size={16} className="text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform" />
             <div className="min-w-0">
-              <span className="block font-mono text-[9px] uppercase theme-muted tracking-wider">Twitter</span>
+              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">Twitter</span>
               <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghyadip</span>
             </div>
           </a>
@@ -129,18 +157,18 @@ END:VCARD`;
             rel="noopener noreferrer" 
             className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
           >
-            <i className="fa-brands fa-instagram text-base text-[var(--accent-crimson)] shrink-0 group-hover:scale-110 transition-transform"></i>
+            <InstagramIcon size={16} className="text-[var(--accent-crimson)] shrink-0 group-hover:scale-110 transition-transform" />
             <div className="min-w-0">
-              <span className="block font-mono text-[9px] uppercase theme-muted tracking-wider">Instagram</span>
+              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">Instagram</span>
               <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghyadip</span>
             </div>
           </a>
         </div>
 
         {/* Tally Embedded Form Container */}
-        <div className="bg-[var(--bg-card)] p-4 sm:p-6 rounded-xl border border-[var(--border-main)] mb-6 overflow-hidden shadow-sm">
+        <div ref={formRef} className="bg-[var(--bg-card)] p-4 sm:p-6 rounded-xl border border-[var(--border-main)] mb-6 overflow-hidden shadow-sm">
           <h3 className="font-['Cinzel'] text-base font-semibold theme-title mb-4 flex items-center gap-2">
-            <MessageSquare size={15} className="text-[var(--accent-crimson)]" />
+            <MessageSquare size={15} className="text-[var(--accent-crimson)]" aria-hidden="true" />
             <span>Send a Message</span>
           </h3>
 
@@ -156,9 +184,9 @@ END:VCARD`;
         </div>
 
         {/* Footer Copy */}
-        <div className="pt-5 border-t border-[var(--border-main)] font-mono text-[10px] sm:text-[11px] theme-muted text-center">
+        <footer className="pt-5 border-t border-[var(--border-main)] font-mono text-[11px] sm:text-xs theme-muted text-center">
           © 2026 {AUTHOR_INFO.name}. Built with React, Vite & Tailwind CSS. Designed for academic presentation & GitHub Pages.
-        </div>
+        </footer>
       </div>
     </section>
   );

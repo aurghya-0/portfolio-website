@@ -29,7 +29,7 @@ export default function OrientationSection() {
             </h2>
           </div>
 
-          <p className="text-base sm:text-lg theme-title leading-relaxed font-semibold font-sans border-l-2 border-[var(--accent-crimson)] pl-3.5">
+          <p className="text-base sm:text-lg theme-title leading-relaxed font-semibold font-sans">
             My academic mission sits at the intersection of high-performance computing, open-source software engineering, and applied artificial intelligence—bridging theoretical computer science with maintainable, real-world systems.
           </p>
 
@@ -38,35 +38,35 @@ export default function OrientationSection() {
           </p>
         </div>
 
-        {/* Right Column: Academic Highlights Card (Tight & Perfectly Spaced) */}
-        <div className="glass-card p-4 sm:p-5 rounded-2xl border border-[var(--border-main)] space-y-3 bg-[var(--bg-card)]/50 backdrop-blur-md">
+        {/* Right Column: Academic Highlights Card */}
+        <div className="glass-card p-4 sm:p-5 rounded-2xl border border-[var(--border-main)] space-y-3">
           <div className="font-mono text-xs text-[var(--accent-gold)] uppercase tracking-wider font-bold pb-2 border-b border-[var(--border-main)] flex items-center gap-2">
-            <Sparkles size={14} className="text-[var(--accent-crimson)]" />
+            <Sparkles size={14} className="text-[var(--accent-crimson)]" aria-hidden="true" />
             <span>Academic Highlights</span>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="p-2.5 sm:p-3 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] text-xs flex items-center gap-3">
-              <ShieldCheck size={16} className="text-[var(--accent-crimson)] shrink-0" />
+          <div className="divide-y divide-[var(--border-main)] text-xs">
+            <div className="py-2.5 flex items-center gap-2">
+              <ShieldCheck size={14} className="text-[var(--accent-crimson)] shrink-0" aria-hidden="true" />
               <div>
                 <div className="font-bold theme-title">OBE & NAAC Lead</div>
-                <div className="text-[11px] theme-muted font-mono">Criteria 2 Accreditation</div>
+                <div className="text-xs theme-muted font-mono">Criteria 2 Accreditation</div>
               </div>
             </div>
 
-            <div className="p-2.5 sm:p-3 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] text-xs flex items-center gap-3">
-              <BookOpen size={16} className="text-cyan-400 shrink-0" />
+            <div className="py-2.5 flex items-center gap-2">
+              <BookOpen size={14} className="text-[var(--accent-gold)] shrink-0" aria-hidden="true" />
               <div>
                 <div className="font-bold theme-title">CTAN & Typst Author</div>
-                <div className="text-[11px] theme-muted font-mono">Global Open Source Packages</div>
+                <div className="text-xs theme-muted font-mono">Global Open Source Packages</div>
               </div>
             </div>
 
-            <div className="p-2.5 sm:p-3 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] text-xs flex items-center gap-3">
-              <Cpu size={16} className="text-purple-400 shrink-0" />
+            <div className="py-2.5 flex items-center gap-2">
+              <Cpu size={14} className="text-[var(--accent-crimson)] shrink-0" aria-hidden="true" />
               <div>
                 <div className="font-bold theme-title">NVIDIA Jetson AI Lab</div>
-                <div className="text-[11px] theme-muted font-mono">Edge Computing Lead</div>
+                <div className="text-xs theme-muted font-mono">Edge Computing Lead</div>
               </div>
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function OrientationSection() {
         </div>
 
         {/* Key Metrics Facts Table Card */}
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col justify-between space-y-3.5">
           <div className="font-mono text-xs tracking-wider uppercase text-[var(--accent-gold)] pb-2 border-b border-[var(--border-main)] flex items-center gap-2 font-semibold">
             <Contact size={15} className="text-[var(--accent-crimson)]" />
             <span>Key Academic Metrics</span>

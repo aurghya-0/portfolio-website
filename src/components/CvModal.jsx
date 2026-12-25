@@ -1,29 +1,45 @@
 import React from 'react';
 import { X, BookOpen, GraduationCap, Briefcase, Scroll, Package, Award } from 'lucide-react';
-import { AUTHOR_INFO, EDUCATION, EXPERIENCE, PUBLICATIONS, COURSES, OPEN_SOURCE, LEADERSHIP, SKILL_GROUPS } from '../data/portfolioData';
+import { AUTHOR_INFO, EDUCATION, EXPERIENCE, PUBLICATIONS, OPEN_SOURCE, LEADERSHIP } from '../data/portfolioData';
+import useDialogA11y from '../hooks/useDialogA11y';
 
 export default function CvModal({ isOpen, onClose }) {
+  const dialogRef = useDialogA11y({
+    open: isOpen,
+    onClose,
+    initialFocusSelector: '[data-autofocus]',
+  });
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
       {/* Backdrop click to close */}
-      <div className="fixed inset-0" onClick={onClose} />
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative w-full max-w-4xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col my-auto border-t-4 border-t-[var(--accent-crimson)]">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cv-modal-title"
+        tabIndex={-1}
+        className="relative w-full max-w-4xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col my-auto"
+      >
         {/* Top Control Bar */}
         <div className="px-6 py-3.5 border-b border-[var(--border-main)] bg-[var(--bg-input)] flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 font-mono text-xs font-bold theme-title">
-            <BookOpen size={15} className="text-[var(--accent-crimson)]" />
-            <span>Academic Curriculum Vitae</span>
+            <BookOpen size={15} className="text-[var(--accent-crimson)]" aria-hidden="true" />
+            <span id="cv-modal-title">Academic Curriculum Vitae</span>
           </div>
 
           <button
+            type="button"
+            data-autofocus
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] theme-muted hover:text-[var(--accent-crimson)] transition-colors cursor-pointer"
+            className="p-2 min-w-10 min-h-10 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] theme-muted hover:text-[var(--accent-crimson)] transition-colors cursor-pointer"
             aria-label="Close CV Preview"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -39,9 +55,9 @@ export default function CvModal({ isOpen, onClose }) {
                 onError={(e) => { e.currentTarget.src = "/profile.jpg"; }}
               />
               <div>
-                <h1 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-1 tracking-tight">
+                <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title mb-1 tracking-tight">
                   {AUTHOR_INFO.name}
-                </h1>
+                </h2>
                 <p className="font-['Newsreader'] italic text-base theme-crimson font-medium mb-1">
                   {AUTHOR_INFO.role} · {AUTHOR_INFO.department}
                 </p>
@@ -82,7 +98,7 @@ export default function CvModal({ isOpen, onClose }) {
                   <div>
                     <h3 className="font-semibold theme-title text-sm">{edu.degree}</h3>
                     <p className="theme-muted text-xs">{edu.institution}</p>
-                    <p className="text-[11px] theme-body mt-0.5"><span className="font-medium">Relevant Coursework:</span> {edu.courses}</p>
+                    <p className="text-xs theme-body mt-0.5"><span className="font-medium">Relevant Coursework:</span> {edu.courses}</p>
                   </div>
                   <div className="font-mono text-xs theme-crimson font-bold shrink-0 sm:text-right">
                     <div>{edu.period}</div>
@@ -131,7 +147,7 @@ export default function CvModal({ isOpen, onClose }) {
                     <span className="font-mono text-xs font-bold theme-gold bg-[var(--bg-tag)] px-2 py-0.5 rounded shrink-0">{pub.year}</span>
                   </div>
                   <p className="text-xs italic theme-muted">{pub.journal}</p>
-                  <p className="text-[11px] theme-body leading-relaxed">{pub.abstract}</p>
+                  <p className="text-xs theme-body leading-relaxed">{pub.abstract}</p>
                 </div>
               ))}
             </div>
@@ -148,10 +164,10 @@ export default function CvModal({ isOpen, onClose }) {
                 <div key={idx} className="p-3 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)]">
                   <div className="font-semibold theme-title text-xs flex items-center justify-between">
                     <span>{item.name}</span>
-                    <span className="font-mono text-[10px] theme-crimson">{item.platform}</span>
+                    <span className="font-mono text-[11px] theme-crimson">{item.platform}</span>
                   </div>
-                  <p className="text-[11px] theme-muted font-medium mb-1">{item.role}</p>
-                  <p className="text-[11px] theme-body leading-tight">{item.desc}</p>
+                  <p className="text-xs theme-muted font-medium mb-1">{item.role}</p>
+                  <p className="text-xs theme-body leading-tight">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -168,9 +184,9 @@ export default function CvModal({ isOpen, onClose }) {
                 <div key={idx} className="flex items-start justify-between gap-2 text-xs">
                   <div>
                     <span className="font-semibold theme-title">{item.title}</span> — <span className="theme-muted">{item.institution}</span>
-                    <p className="text-[11px] theme-body">{item.desc}</p>
+                    <p className="text-xs theme-body">{item.desc}</p>
                   </div>
-                  <span className="font-mono text-[10px] theme-gold shrink-0 font-medium">{item.type}</span>
+                  <span className="font-mono text-[11px] theme-gold shrink-0 font-medium">{item.type}</span>
                 </div>
               ))}
             </div>
@@ -181,8 +197,9 @@ export default function CvModal({ isOpen, onClose }) {
         <div className="px-6 py-3.5 border-t border-[var(--border-main)] bg-[var(--bg-input)] flex justify-between items-center print:hidden font-mono text-xs theme-muted">
           <span>Aurghyadip Kundu — Curriculum Vitae 2026</span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-[var(--accent-crimson)] text-white font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
+            className="px-4 py-2 rounded-lg bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] font-mono text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
           >
             Close Preview
           </button>

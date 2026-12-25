@@ -1,40 +1,34 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { X, ExternalLink, Github, Globe, Sparkles, BookOpen, Layers, CheckCircle2, Cpu } from 'lucide-react';
+import useDialogA11y from '../hooks/useDialogA11y';
 
 export default function CoursewareModal({ site, onClose }) {
-  // Lock background scroll when modal is open
-  useEffect(() => {
-    if (site) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [site]);
-
-  // Press ESC to close modal
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  const dialogRef = useDialogA11y({
+    open: Boolean(site),
+    onClose,
+    initialFocusSelector: '[data-autofocus]',
+  });
 
   if (!site) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8">
       {/* Backdrop Overlay */}
       <div 
         className="fixed inset-0 bg-black/70 backdrop-blur-md"
         onClick={onClose}
+        aria-hidden="true"
       />
 
       {/* Modal Card Container */}
-      <div className="relative w-full max-w-4xl max-h-[90vh] bg-[var(--bg-page)] border border-[var(--border-main)] rounded-3xl shadow-2xl overflow-y-auto flex flex-col justify-between z-10 text-left font-sans">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="courseware-modal-title"
+        tabIndex={-1}
+        className="relative w-full max-w-4xl max-h-[90vh] bg-[var(--bg-page)] border border-[var(--border-main)] rounded-3xl shadow-2xl overflow-y-auto flex flex-col justify-between z-10 text-left font-sans"
+      >
         
         {/* Modal Top Control Bar */}
         <div className="sticky top-0 z-20 px-6 sm:px-8 py-4 bg-[var(--bg-sidebar)] backdrop-blur-xl border-b border-[var(--border-main)] flex items-center justify-between gap-4">
@@ -48,11 +42,14 @@ export default function CoursewareModal({ site, onClose }) {
           </div>
 
           <button
+            type="button"
+            data-autofocus
             onClick={onClose}
-            className="p-2 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title transition-all cursor-pointer shadow-xs"
+            className="p-2 min-w-10 min-h-10 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title transition-all cursor-pointer shadow-xs"
             title="Close (Esc)"
+            aria-label="Close courseware details"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -64,7 +61,7 @@ export default function CoursewareModal({ site, onClose }) {
             <span className="text-xs font-mono text-[var(--accent-crimson)] font-bold uppercase tracking-widest block mb-1">
               {site.badge}
             </span>
-            <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title leading-tight mb-2">
+            <h2 id="courseware-modal-title" className="font-['Cinzel'] text-2xl sm:text-3xl font-bold theme-title leading-tight mb-2">
               {site.title}
             </h2>
             <p className="text-sm font-mono text-[var(--accent-gold)] font-semibold">
@@ -84,7 +81,7 @@ export default function CoursewareModal({ site, onClose }) {
                 href={site.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] hover:opacity-90 text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <span>Launch Live Site</span>
                 <ExternalLink size={14} />
@@ -121,8 +118,8 @@ export default function CoursewareModal({ site, onClose }) {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {site.features.map((feat, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] text-xs flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[var(--accent-crimson)] shrink-0 mt-0.5" />
+                <div key={idx} className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] text-xs flex items-start gap-2">
+                  <CheckCircle2 size={15} className="text-[var(--accent-crimson)] shrink-0 mt-0.5" aria-hidden="true" />
                   <span className="theme-heading font-medium leading-relaxed">{feat}</span>
                 </div>
               ))}
@@ -172,8 +169,9 @@ export default function CoursewareModal({ site, onClose }) {
         <div className="sticky bottom-0 z-20 px-6 sm:px-8 py-4 bg-[var(--bg-sidebar)] backdrop-blur-xl border-t border-[var(--border-main)] flex items-center justify-between font-mono text-xs theme-muted">
           <span>{site.title}</span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title font-bold transition-all cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title font-bold transition-all cursor-pointer"
           >
             Close
           </button>

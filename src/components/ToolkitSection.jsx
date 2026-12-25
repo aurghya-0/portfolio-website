@@ -18,7 +18,9 @@ export default function ToolkitSection() {
     <section id="toolkit" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
       {/* Eyebrow */}
       <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
+        <span className="w-[15px] flex items-center justify-center shrink-0" aria-hidden="true">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
+        </span>
         <span>Qualifications & Toolkit</span>
       </div>
 
@@ -36,7 +38,7 @@ export default function ToolkitSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {EDUCATION.map((edu, idx) => (
-              <div key={idx} className="glass-card p-6 rounded-2xl border-l-4 border-l-[var(--accent-crimson)] flex flex-col justify-between space-y-3.5 transition-all hover:-translate-y-1">
+              <div key={idx} className="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-3.5 transition-all hover:-translate-y-1">
                 <div className="space-y-2">
                   <h3 className="font-semibold text-base sm:text-lg theme-title leading-snug">
                     {edu.degree}
@@ -79,11 +81,13 @@ export default function ToolkitSection() {
             {categories.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={selectedGroup === cat.id}
                 onClick={() => setSelectedGroup(cat.id)}
                 className={`
                   px-3.5 py-1.5 rounded-xl font-mono text-xs transition-all duration-200 cursor-pointer shadow-sm
                   ${selectedGroup === cat.id
-                    ? 'bg-gradient-to-r from-[var(--accent-crimson)] to-purple-600 text-white font-bold'
+                    ? 'bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] text-[var(--accent-solid-ink)] font-bold'
                     : 'bg-[var(--bg-card)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]'}
                 `}
               >
@@ -104,7 +108,7 @@ export default function ToolkitSection() {
                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-crimson)]"></span>
                     <span>{group.title}</span>
                   </span>
-                  <span className="text-[10px] theme-muted font-mono bg-[var(--bg-input)] px-2 py-0.5 rounded border border-[var(--border-main)]">
+                  <span className="text-[11px] theme-muted font-mono bg-[var(--bg-input)] px-2 py-0.5 rounded border border-[var(--border-main)]">
                     {group.skills.length} skills
                   </span>
                 </div>

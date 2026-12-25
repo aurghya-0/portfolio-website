@@ -1,12 +1,12 @@
 # Aurghyadip Kundu — Academic & Faculty Portfolio (React + Vite)
 
-A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor in the Department of Engineering, Science and Humanities at VIT Pune. Built with **React 18**, **Vite**, and styled with an **Academic Syllabus / Midnight Slate Design System**.
+A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor in the Department of Engineering, Science and Humanities at VIT Pune. Built with **React 18**, **Vite**, and styled with an **Academic Syllabus** layout and **Royal Amethyst & Electric Violet** theming across dark, light, and sepia modes.
 
 ---
 
 ## 🌟 Key Features
 
-- **Academic Syllabus Navigation (`SidebarNav`)**: Sticky sidebar indexed by course codes (`CSE-100` through `CSE-700`) with dynamic scroll observation and active section tracking.
+- **Academic Syllabus Navigation (`SidebarNav`)**: Sticky sidebar with section navigation, active-section tracking, a mobile drawer, and a three-mode theme switcher (`Dark`, `Light`, `Sepia`, `System`).
 - **Interactive Publications Catalog (`PublicationsSection`)**:
   - Live full-text search across paper titles, venues, abstracts, and keywords.
   - Category filter tabs (*AI & Risk Optimisation*, *IoT & Healthcare*, *Software Engineering*).
@@ -17,7 +17,7 @@ A modern, high-performance, single-page academic portfolio application for **Aur
 - **Institutional Leadership & Service (`LeadershipSection`)**: Faculty advisory, CodeNEST club mentorship, Open Source Student Developers Club, and NVIDIA Jetson Lab governance.
 - **Toolkit & Qualifications (`ToolkitSection`)**: Matrix of technical competencies (CUDA, OpenMP, MPI, Python, C/C++) and academic degrees (M.Tech CSE, B.Tech CSE).
 - **Office Hours & Direct Inquiry Form (`ContactSection`)**: Direct email/social cards and interactive contact form with mail client fallback.
-- **Midnight Slate Aesthetics**: Typography with Google Fonts (*Cinzel*, *Newsreader*, *Inter*, *JetBrains Mono*), Academicons, and Lucide React icons.
+- **Themeable Academic Aesthetics**: Typography with Google Fonts (*Cinzel*, *Newsreader*, *Inter*, *JetBrains Mono*), Lucide React and inline brand SVG icons, dark/light/sepia themes applied before first paint, and reduced-motion support.
 
 ---
 
@@ -29,23 +29,14 @@ A modern, high-performance, single-page academic portfolio application for **Aur
 │   ├── profile.jpg     # Hero section portrait image
 │   └── CNAME           # Custom domain mapping (aurghyadip.in)
 ├── src/
-│   ├── components/     # Modular React components
-│   │   ├── SidebarNav.jsx
-│   │   ├── MobileHeader.jsx
-│   │   ├── HeroSection.jsx
-│   │   ├── OrientationSection.jsx
-│   │   ├── PublicationsSection.jsx
-│   │   ├── PublicationCard.jsx
-│   │   ├── TeachingSection.jsx
-│   │   ├── ExperienceSection.jsx
-│   │   ├── LeadershipSection.jsx
-│   │   ├── ToolkitSection.jsx
-│   │   ├── ContactSection.jsx
-│   │   └── Toast.jsx
+│   ├── components/     # Modular React components (sections, modals, palette, icons)
+│   ├── courseware/     # Standalone courseware catalog entry (`/courseware/`)
+│   ├── hooks/          # Shared theme and dialog accessibility hooks
+│   ├── utils/          # Motion preference helpers
 │   ├── data/
 │   │   └── portfolioData.js # Structured data model for all sections
 │   ├── styles/
-│   │   └── index.css   # CSS design system, variables & layout
+│   │   └── index.css   # CSS design system, theme tokens & layout
 │   ├── App.jsx         # Main application container & scroll observer
 │   └── main.jsx        # React application entry point
 ├── index.html          # Vite HTML template with Google Fonts & CDN icons
@@ -73,7 +64,7 @@ A modern, high-performance, single-page academic portfolio application for **Aur
    ```bash
    npm run build
    ```
-   The compiled bundle will be generated in the `dist/` directory.
+   The compiled bundle will be generated in the `docs/` directory.
 
 ---
 

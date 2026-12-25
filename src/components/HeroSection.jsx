@@ -1,24 +1,30 @@
-import React, { useState } from 'react';
+import React, { useRef } from 'react';
 import { AUTHOR_INFO, QUICK_STATS } from '../data/portfolioData';
 import { Scroll, Mail, ExternalLink, Search, Command, BookOpen, Package, Briefcase, Award, Tv } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, XIcon, InstagramIcon } from './BrandIcons';
+import { prefersReducedMotion, scrollBehavior } from '../utils/motion';
 
-export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+export default function HeroSection({ onOpenSearch, onOpenPresentation, onOpenCv }) {
+  const cardRef = useRef(null);
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: scrollBehavior() });
   };
 
   const handleMouseMove = (e) => {
+    if (prefersReducedMotion() || !cardRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: y * 15, y: -x * 15 });
+    cardRef.current.style.setProperty('--tilt-x', `${(y * 15).toFixed(2)}deg`);
+    cardRef.current.style.setProperty('--tilt-y', `${(-x * 15).toFixed(2)}deg`);
   };
 
   const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
+    if (!cardRef.current) return;
+    cardRef.current.style.setProperty('--tilt-x', '0deg');
+    cardRef.current.style.setProperty('--tilt-y', '0deg');
   };
 
   const getStatIcon = (idx) => {
@@ -33,18 +39,19 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
 
   const AvatarCard = () => (
     <div 
-      className="relative group mx-auto md:mx-0 w-48 sm:w-56 md:w-52 perspective-1000 cursor-pointer"
+      ref={cardRef}
+      className="relative group mx-auto md:mx-0 w-48 sm:w-56 md:w-52 perspective-1000"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       {/* Outer Shimmer Glow */}
-      <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-r from-[var(--accent-crimson)] via-purple-500 to-[var(--accent-gold)] opacity-35 group-hover:opacity-80 blur-xl transition duration-500" />
+      <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-r from-[var(--accent-crimson)] via-[var(--accent-solid)] to-[var(--accent-gold)] opacity-35 group-hover:opacity-80 blur-xl transition duration-500" />
       
       {/* 3D Tilt Card Frame */}
       <div 
         className="relative rounded-2xl p-1.5 bg-[var(--bg-card)] border border-[var(--border-main)] overflow-hidden shadow-2xl transition-transform duration-200 ease-out"
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.02, 1.02, 1.02)`
+          transform: 'rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale3d(1.02, 1.02, 1.02)'
         }}
       >
         <img 
@@ -55,8 +62,8 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
         />
 
         {/* Overlay Glass Badge */}
-        <div className="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[10px] text-center text-white font-medium tracking-wide shadow-md flex items-center justify-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-crimson)] animate-ping"></span>
+        <div className="absolute bottom-3 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[11px] leading-tight text-center text-white font-medium shadow-md flex items-center justify-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-crimson)]"></span>
           <span>Engineering, Science & Humanities</span>
         </div>
       </div>
@@ -70,10 +77,10 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
       <div className="absolute top-1/2 -left-24 w-72 h-72 bg-[var(--glow-orb)] rounded-full blur-3xl pointer-events-none" />
 
       {/* Floating Math & CS Ambient Overlay Icons */}
-      <div className="absolute top-6 right-60 font-mono text-xs text-[var(--accent-crimson)] opacity-30 pointer-events-none select-none animate-float-math hidden sm:block">
+      <div className="absolute top-6 right-60 font-mono text-xs text-[var(--accent-crimson)] opacity-30 pointer-events-none select-none animate-float-math hidden sm:block" aria-hidden="true">
         O(N log N)
       </div>
-      <div className="absolute top-32 left-2/3 font-serif italic text-sm text-[var(--accent-gold)] opacity-30 pointer-events-none select-none animate-float-math hidden lg:block" style={{ animationDelay: '2s' }}>
+      <div className="absolute top-32 left-2/3 font-serif italic text-sm text-[var(--accent-gold)] opacity-30 pointer-events-none select-none animate-float-math hidden lg:block" style={{ animationDelay: '2s' }} aria-hidden="true">
         ∫ f(x) dx
       </div>
 
@@ -83,22 +90,20 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
           {/* Status Badge & Search Trigger */}
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-tag)] border border-[var(--border-main)] text-[var(--accent-crimson)] font-mono text-xs shadow-sm font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-crimson)] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-crimson)]"></span>
-              </span>
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
               <span>{AUTHOR_INFO.role} @ {AUTHOR_INFO.institution.split(',')[0]}</span>
             </div>
 
             {onOpenSearch && (
               <button
+                type="button"
                 onClick={onOpenSearch}
                 className="px-3.5 py-1.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-body hover:text-[var(--accent-crimson)] font-mono text-xs flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-sm group"
                 title="Open Spotlight Search (Cmd + K)"
               >
                 <Search size={13} className="text-[var(--accent-crimson)] group-hover:scale-110 transition-transform" />
                 <span>Search Portfolio</span>
-                <kbd className="hidden sm:inline-flex items-center gap-0.5 text-[10px] bg-[var(--bg-tag)] px-1.5 py-0.2 rounded font-semibold theme-crimson border border-[var(--border-main)]">
+                <kbd className="hidden sm:inline-flex items-center gap-0.5 text-[11px] bg-[var(--bg-tag)] px-1.5 py-0.2 rounded font-semibold theme-crimson border border-[var(--border-main)]">
                   <Command size={9} /> K
                 </kbd>
               </button>
@@ -106,7 +111,7 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
           </div>
 
           {/* Name & Title */}
-          <h1 className="font-['Cinzel'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight theme-title mb-2 bg-gradient-to-r from-[var(--text-title)] via-[var(--accent-crimson)] to-[var(--accent-gold)] bg-clip-text text-transparent drop-shadow-sm leading-tight">
+          <h1 className="font-['Cinzel'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight theme-title mb-2 drop-shadow-sm leading-tight">
             {AUTHOR_INFO.name}
           </h1>
 
@@ -129,15 +134,29 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap items-center gap-3">
               <button 
+                type="button"
                 onClick={() => scrollTo('publications')}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-2 shadow-lg transition-all duration-200 active:scale-95 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] hover:opacity-90 text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-2 shadow-lg transition-all duration-200 active:scale-95 cursor-pointer"
               >
                 <Scroll size={15} />
                 <span>Research Publications</span>
               </button>
 
+              {onOpenCv && (
+                <button 
+                  type="button"
+                  onClick={onOpenCv}
+                  className="px-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-heading hover:text-[var(--accent-crimson)] font-mono text-xs font-semibold flex items-center gap-2 transition-all duration-200 active:scale-95 cursor-pointer shadow-sm"
+                  title="Open Academic Curriculum Vitae"
+                >
+                  <BookOpen size={15} />
+                  <span>Curriculum Vitae</span>
+                </button>
+              )}
+
               {onOpenPresentation && (
                 <button 
+                  type="button"
                   onClick={onOpenPresentation}
                   className="px-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-crimson font-mono text-xs font-bold flex items-center gap-2 transition-all duration-200 active:scale-95 cursor-pointer shadow-sm group"
                   title="Open Keynote Presentation Mode"
@@ -148,6 +167,7 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
               )}
 
               <button 
+                type="button"
                 onClick={() => scrollTo('contact')}
                 className="px-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-heading hover:text-[var(--accent-crimson)] font-mono text-xs font-medium flex items-center gap-2 transition-all duration-200 active:scale-95 cursor-pointer shadow-sm"
               >
@@ -164,9 +184,9 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
                 rel="noopener noreferrer" 
                 className="px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-body hover:text-[var(--accent-crimson)] font-mono text-xs flex items-center gap-1.5 transition-all duration-200 shadow-sm"
               >
-                <i className="fa-brands fa-github text-xs"></i>
+                <GithubIcon size={12} />
                 <span>GitHub</span>
-                <ExternalLink size={10} className="opacity-50" />
+                <ExternalLink size={10} className="opacity-50" aria-hidden="true" />
               </a>
 
               <a 
@@ -175,9 +195,9 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
                 rel="noopener noreferrer" 
                 className="px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-body hover:text-[var(--accent-crimson)] font-mono text-xs flex items-center gap-1.5 transition-all duration-200 shadow-sm"
               >
-                <i className="fa-brands fa-linkedin text-xs text-[var(--accent-gold)]"></i>
+                <LinkedinIcon size={12} className="text-[var(--accent-gold)]" />
                 <span>LinkedIn</span>
-                <ExternalLink size={10} className="opacity-50" />
+                <ExternalLink size={10} className="opacity-50" aria-hidden="true" />
               </a>
 
               <a 
@@ -186,9 +206,9 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
                 rel="noopener noreferrer" 
                 className="px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-body hover:text-[var(--accent-crimson)] font-mono text-xs flex items-center gap-1.5 transition-all duration-200 shadow-sm"
               >
-                <i className="fa-brands fa-x-twitter text-xs"></i>
+                <XIcon size={12} />
                 <span>Twitter</span>
-                <ExternalLink size={10} className="opacity-50" />
+                <ExternalLink size={10} className="opacity-50" aria-hidden="true" />
               </a>
 
               <a 
@@ -197,9 +217,9 @@ export default function HeroSection({ onOpenSearch, onOpenPresentation }) {
                 rel="noopener noreferrer" 
                 className="px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-body hover:text-[var(--accent-crimson)] font-mono text-xs flex items-center gap-1.5 transition-all duration-200 shadow-sm"
               >
-                <i className="fa-brands fa-instagram text-xs text-[var(--accent-crimson)]"></i>
+                <InstagramIcon size={12} className="text-[var(--accent-crimson)]" />
                 <span>Instagram</span>
-                <ExternalLink size={10} className="opacity-50" />
+                <ExternalLink size={10} className="opacity-50" aria-hidden="true" />
               </a>
             </div>
           </div>

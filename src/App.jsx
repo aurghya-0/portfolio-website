@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import useTheme from './hooks/useTheme';
 import MobileHeader from './components/MobileHeader';
 import SidebarNav from './components/SidebarNav';
 import HeroSection from './components/HeroSection';
@@ -30,41 +31,7 @@ export default function App() {
   const [isCvOpen, setIsCvOpen] = useState(false);
   const [isPresentationOpen, setIsPresentationOpen] = useState(false);
   const [transitionState, setTransitionState] = useState({ active: false, message: '' });
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'system';
-  });
-
-  // Apply Theme & Listen to System Color Scheme Changes
-  useEffect(() => {
-    const root = document.documentElement;
-
-    const applyTheme = () => {
-      root.classList.remove('dark', 'light', 'sepia');
-
-      if (theme === 'sepia') {
-        root.classList.add('sepia');
-      } else if (theme === 'light') {
-        root.classList.add('light');
-      } else if (theme === 'dark') {
-        root.classList.add('dark');
-      } else {
-        const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        root.classList.add(isSystemDark ? 'dark' : 'light');
-      }
-    };
-
-    applyTheme();
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemChange = () => {
-      if (theme === 'system') {
-        applyTheme();
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleSystemChange);
-    return () => mediaQuery.removeEventListener('change', handleSystemChange);
-  }, [theme]);
+  const [theme, handleThemeChange] = useTheme();
 
   // Keyboard shortcut listener for Spotlight Search (Cmd + K) and Presentation Mode (Cmd + Shift + P)
   useEffect(() => {
@@ -82,11 +49,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const handleThemeChange = (newTheme) => {
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
-
   const triggerToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -95,27 +57,62 @@ export default function App() {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sectionIds = ['orientation', 'publications', 'teaching', 'courseware', 'experience', 'leadership', 'opensource', 'toolkit', 'contact'];
-      const scrollPos = window.scrollY + 180;
+    const sectionIds = ['orientation', 'publications', 'teaching', 'courseware', 'experience', 'leadership', 'opensource', 'toolkit', 'contact'];
+    let offsets = [];
+    let frame = null;
 
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i]);
-        if (el && scrollPos >= el.offsetTop) {
-          setActiveSection(sectionIds[i]);
+    const measure = () => {
+      offsets = sectionIds.map((id) => {
+        const el = document.getElementById(id);
+        return { id, top: el ? el.offsetTop : 0 };
+      });
+    };
+
+    const updateActive = () => {
+      const scrollPos = window.scrollY + 180;
+      let current = 'orientation';
+      for (let i = offsets.length - 1; i >= 0; i--) {
+        if (scrollPos >= offsets[i].top) {
+          current = offsets[i].id;
           break;
         }
       }
+      setActiveSection((prev) => (prev === current ? prev : current));
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    const handleScroll = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        updateActive();
+      });
+    };
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleResize = () => {
+      measure();
+      updateActive();
+    };
+
+    measure();
+    updateActive();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   return (
     <div className="app-container relative">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent-solid)] focus:text-[var(--accent-solid-ink)] focus:font-mono focus:text-xs focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <PageTransitionCurtain isTransitioning={transitionState.active} message={transitionState.message} />
       <ScrollProgress />
       <div className="bg-grid-pattern fixed inset-0 pointer-events-none"></div>
@@ -137,10 +134,11 @@ export default function App() {
           onOpenPresentation={() => setIsPresentationOpen(true)}
         />
 
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <HeroSection 
             onOpenSearch={() => setIsSearchOpen(true)} 
             onOpenPresentation={() => setIsPresentationOpen(true)}
+            onOpenCv={() => setIsCvOpen(true)}
           />
           <OrientationSection />
           <PublicationsSection onCopyBibtex={triggerToast} />

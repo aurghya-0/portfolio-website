@@ -31,7 +31,7 @@ export default function OpenSourceSection() {
             >
               <div className="flex items-start justify-between gap-3 mb-2">
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
                     {item.platform} · {item.year}
                   </div>
                   <h3 className="font-['Newsreader'] text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
@@ -40,7 +40,7 @@ export default function OpenSourceSection() {
                 </div>
                 <ExternalLink size={14} className="text-[var(--accent-gold)] shrink-0 mt-1 opacity-60 group-hover:opacity-100 transition-opacity" />
               </div>
-              <p className="text-[11px] theme-muted mb-2 font-medium">{item.role}</p>
+              <p className="text-xs theme-muted mb-2 font-medium">{item.role}</p>
               <p className="text-xs theme-body leading-relaxed">{item.desc}</p>
             </a>
           ))}
@@ -56,8 +56,11 @@ export default function OpenSourceSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {PROJECTS.map((project, idx) => {
             const CardWrapper = project.url ? 'a' : 'div';
+            const isInternal = project.url?.startsWith('/');
             const linkProps = project.url
-              ? { href: project.url, target: '_blank', rel: 'noopener noreferrer' }
+              ? isInternal
+                ? { href: project.url }
+                : { href: project.url, target: '_blank', rel: 'noopener noreferrer' }
               : {};
 
             return (
@@ -68,7 +71,7 @@ export default function OpenSourceSection() {
               >
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div>
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
+                    <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
                       {project.period}
                     </div>
                     <h3 className="font-['Newsreader'] text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
@@ -79,7 +82,7 @@ export default function OpenSourceSection() {
                     <ExternalLink size={14} className="text-[var(--accent-gold)] shrink-0 mt-1 opacity-60 group-hover:opacity-100 transition-opacity" />
                   )}
                 </div>
-                <p className="text-[11px] theme-muted mb-2 font-medium">{project.type}</p>
+                <p className="text-xs theme-muted mb-2 font-medium">{project.type}</p>
                 <p className="text-xs theme-body leading-relaxed">{project.desc}</p>
               </CardWrapper>
             );

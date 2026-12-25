@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LEADERSHIP } from '../data/portfolioData';
 import { Users, Code, Cpu, Award, ShieldCheck, FileCheck, Building2 } from 'lucide-react';
+import { GoogleIcon } from './BrandIcons';
 
 export default function LeadershipSection() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -20,7 +21,7 @@ export default function LeadershipSection() {
       case 'cpu': return <Cpu size={15} className="text-[var(--accent-crimson)]" />;
       case 'users': return <Users size={15} className="text-[var(--accent-crimson)]" />;
       case 'code': return <Code size={15} className="text-[var(--accent-crimson)]" />;
-      case 'google': return <i className="fa-brands fa-google text-[14px] text-[var(--accent-crimson)]" />;
+      case 'google': return <GoogleIcon size={14} className="text-[var(--accent-crimson)]" />;
       default: return <Award size={15} className="text-[var(--accent-crimson)]" />;
     }
   };
@@ -46,11 +47,13 @@ export default function LeadershipSection() {
         {categories.map((cat) => (
           <button
             key={cat.id}
+            type="button"
+            aria-pressed={selectedCategory === cat.id}
             onClick={() => setSelectedCategory(cat.id)}
             className={`
               px-3.5 py-1.5 rounded-full font-mono text-xs transition-all duration-200 cursor-pointer
               ${selectedCategory === cat.id
-                ? 'bg-[var(--accent-crimson)] text-white font-semibold shadow-sm'
+                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] font-semibold shadow-sm'
                 : 'bg-[var(--bg-input)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]'}
             `}
           >
@@ -72,7 +75,7 @@ export default function LeadershipSection() {
                   {getIcon(item.icon)}
                   <span>{item.type}</span>
                 </span>
-                <span className="font-mono text-[10px] text-[var(--accent-gold)] bg-[var(--bg-tag)] px-2 py-0.5 rounded border border-[var(--border-main)] font-semibold">
+                <span className="font-mono text-[11px] text-[var(--accent-gold)] bg-[var(--bg-tag)] px-2 py-0.5 rounded border border-[var(--border-main)] font-semibold">
                   {item.category.split('&')[0].trim()}
                 </span>
               </div>

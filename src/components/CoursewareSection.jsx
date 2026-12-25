@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { COURSEWARE_SITES } from '../data/portfolioData';
-import { ExternalLink, Github, Globe, BookOpen, Layers, Sparkles, ChevronRight, Terminal, Cpu } from 'lucide-react';
+import { ExternalLink, Github, Globe, ChevronRight } from 'lucide-react';
 import { navigateWithTransition } from './PageTransitionCurtain';
 
 export default function CoursewareSection({ onSelectSite, onTransition }) {
@@ -22,17 +22,18 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
       {/* Section Header Eyebrow */}
       <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
         <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase font-semibold">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
+          <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]" aria-hidden="true"></span>
           <span>CSE-420 · Interactive Courseware Portals</span>
         </div>
 
         <div className="flex items-center gap-3">
           <button 
+            type="button"
             onClick={handleOpenShowcase}
-            className="px-3.5 py-1 rounded-full bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+            className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] hover:opacity-90 text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
           >
             <span>Open Standalone Showcase Page</span>
-            <ExternalLink size={12} />
+            <ExternalLink size={12} aria-hidden="true" />
           </button>
           <span className="font-mono text-xs text-[var(--accent-gold)] font-semibold px-3 py-1 rounded-full bg-[var(--bg-tag)] border border-[var(--border-main)] hidden sm:inline-block">
             {COURSEWARE_SITES.length} Dedicated Mini-Websites
@@ -53,11 +54,13 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
         {categories.map((cat) => (
           <button
             key={cat}
+            type="button"
+            aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
             className={`
               px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold transition-all duration-200 cursor-pointer border
               ${selectedCategory === cat
-                ? 'bg-[var(--accent-crimson)] text-white border-[var(--accent-crimson)] shadow-md shadow-purple-900/20'
+                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] border-[var(--accent-solid)] shadow-md'
                 : 'bg-[var(--bg-card)] theme-muted border-[var(--border-main)] hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]'}
             `}
           >
@@ -76,10 +79,10 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
             <div>
               {/* Header Badge Row */}
               <div className="flex items-center justify-between gap-3 mb-2.5">
-                <span className="px-2.5 py-0.5 rounded-md bg-[var(--bg-tag)] border border-[var(--border-main)] text-[var(--accent-crimson)] font-mono text-[10px] font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-md bg-[var(--bg-tag)] border border-[var(--border-main)] text-[var(--accent-crimson)] font-mono text-[11px] font-bold uppercase tracking-wider">
                   {site.badge}
                 </span>
-                <span className="font-mono text-xs font-bold theme-gold bg-purple-500/10 px-2.5 py-0.5 rounded border border-purple-500/20">
+                <span className="font-mono text-xs font-bold theme-gold bg-[var(--bg-tag)] px-2.5 py-0.5 rounded border border-[var(--border-main)]">
                   {site.courseCode}
                 </span>
               </div>
@@ -88,7 +91,7 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
               <h3 className="font-['Cinzel'] font-bold text-base sm:text-lg theme-title mb-0.5 group-hover:text-[var(--accent-crimson)] transition-colors leading-tight">
                 {site.title}
               </h3>
-              <p className="text-[11px] sm:text-xs font-mono text-[var(--accent-crimson)] mb-2.5 font-semibold">
+              <p className="text-xs sm:text-xs font-mono text-[var(--accent-crimson)] mb-2.5 font-semibold">
                 {site.subtitle}
               </p>
 
@@ -101,7 +104,7 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
                 {site.techStack.map((tech, tIdx) => (
                   <span
                     key={tIdx}
-                    className="px-2 py-0.5 rounded bg-[var(--bg-tag)] border border-[var(--border-main)] font-mono text-[10px] theme-heading font-medium"
+                    className="px-2 py-0.5 rounded bg-[var(--bg-tag)] border border-[var(--border-main)] font-mono text-[11px] theme-heading font-medium"
                   >
                     {tech}
                   </span>
@@ -116,30 +119,32 @@ export default function CoursewareSection({ onSelectSite, onTransition }) {
                   href={site.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--accent-crimson)] to-rose-600 hover:opacity-90 text-white font-mono text-xs font-bold flex items-center gap-1 shadow-sm transition-all active:scale-95 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] hover:opacity-90 text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-1 shadow-sm transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Globe size={13} />
+                  <Globe size={13} aria-hidden="true" />
                   <span>Visit Site</span>
-                  <ExternalLink size={11} className="opacity-80" />
+                  <ExternalLink size={11} className="opacity-80" aria-hidden="true" />
                 </a>
 
                 <a
                   href={site.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-heading hover:text-[var(--accent-crimson)] transition-all cursor-pointer shadow-xs"
+                  aria-label={`View ${site.title} repository on GitHub`}
+                  className="p-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-heading hover:text-[var(--accent-crimson)] transition-all cursor-pointer shadow-xs"
                   title="View GitHub Repository"
                 >
-                  <Github size={14} />
+                  <Github size={14} aria-hidden="true" />
                 </a>
               </div>
 
               <button
+                type="button"
                 onClick={() => onSelectSite(site)}
                 className="px-3 py-1.5 rounded-xl bg-[var(--bg-tag)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title text-xs font-mono font-semibold flex items-center gap-1 transition-all cursor-pointer group/btn"
               >
                 <span>Details</span>
-                <ChevronRight size={13} className="group-hover/btn:translate-x-0.5 transition-transform text-[var(--accent-crimson)]" />
+                <ChevronRight size={13} className="group-hover/btn:translate-x-0.5 transition-transform text-[var(--accent-crimson)]" aria-hidden="true" />
               </button>
             </div>
           </div>

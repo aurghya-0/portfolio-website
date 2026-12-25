@@ -8,10 +8,6 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -23,6 +19,7 @@
   /* Dark Mode (Royal Amethyst & Electric Violet) */
   html.dark {
     --bg-page: #0b0713;
+    --bg-surface: #1a102c;
     --bg-header: rgba(11, 7, 19, 0.94);
     --bg-sidebar: rgba(11, 7, 19, 0.97);
     --bg-card: rgba(26, 17, 43, 0.75);
@@ -39,11 +36,14 @@
     --text-heading: #f5f3ff;
     --text-body: #e2e8f0;
     --text-muted: #a78bfa;
-    --text-subtle: #7c3aed;
+    --text-subtle: #a78bfa;
     
     --accent-crimson: #c084fc;
     --accent-gold: #38bdf8;
     --accent-blue: #818cf8;
+    --accent-solid: #7c3aed;
+    --accent-solid-end: #be123c;
+    --accent-solid-ink: #ffffff;
 
     --grid-line: rgba(168, 85, 247, 0.04);
     --glow-orb: rgba(168, 85, 247, 0.18);
@@ -53,6 +53,7 @@
   /* Light Mode (Ivory Lavender & Royal Violet) */
   html.light {
     --bg-page: #fbf8ff;
+    --bg-surface: #ffffff;
     --bg-header: rgba(251, 248, 255, 0.95);
     --bg-sidebar: rgba(251, 248, 255, 0.98);
     --bg-card: #ffffff;
@@ -69,11 +70,14 @@
     --text-heading: #2e105a;
     --text-body: #3b295a;
     --text-muted: #6b46c1;
-    --text-subtle: #8b5cf6;
+    --text-subtle: #7c3aed;
     
     --accent-crimson: #7e22ce;
-    --accent-gold: #0284c7;
+    --accent-gold: #075985;
     --accent-blue: #4f46e5;
+    --accent-solid: #7e22ce;
+    --accent-solid-end: #be123c;
+    --accent-solid-ink: #ffffff;
 
     --grid-line: rgba(147, 51, 234, 0.035);
     --glow-orb: rgba(147, 51, 234, 0.07);
@@ -83,6 +87,7 @@
   /* Sepia Academic Paper Mode (Vintage Plum & Warm Parchment) */
   html.sepia {
     --bg-page: #fcf6ea;
+    --bg-surface: #f8efe0;
     --bg-header: rgba(252, 246, 234, 0.95);
     --bg-sidebar: rgba(252, 246, 234, 0.98);
     --bg-card: #f5ebd9;
@@ -99,15 +104,23 @@
     --text-heading: #3a1a38;
     --text-body: #4a2747;
     --text-muted: #784874;
-    --text-subtle: #966892;
+    --text-subtle: #784874;
     
     --accent-crimson: #7e22ce;
-    --accent-gold: #0369a1;
+    --accent-gold: #075985;
     --accent-blue: #4338ca;
+    --accent-solid: #7e22ce;
+    --accent-solid-end: #be123c;
+    --accent-solid-ink: #ffffff;
 
     --grid-line: rgba(126, 34, 206, 0.04);
     --glow-orb: rgba(126, 34, 206, 0.08);
     --shadow-card: rgba(74, 25, 70, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--border-hover) var(--bg-page);
   }
 
   body {
@@ -119,8 +132,18 @@
   }
 
   ::selection {
-    background: #a855f7;
-    color: #fff;
+    background: var(--accent-solid);
+    color: var(--accent-solid-ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-crimson);
+    outline-offset: 2px;
   }
 }
 
@@ -183,14 +206,13 @@ main {
 /* Glassmorphism Cards */
 .glass-card {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-main);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 .glass-card:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-hover);
-  box-shadow: 0 10px 30px -10px var(--shadow-card), 0 0 20px rgba(225, 29, 72, 0.12);
+  box-shadow: 0 10px 30px -10px var(--shadow-card), 0 0 20px -4px var(--glow-orb);
 }
 
 /* Theme Semantic Text & Color Utility Helper Classes */
@@ -236,4 +258,22 @@ main {
 
 .animate-pulse-glow {
   animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-math,
+  .animate-pulse-glow,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  body,
+  .glass-card {
+    transition: none;
+  }
 }

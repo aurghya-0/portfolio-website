@@ -44,18 +44,21 @@ export default function PublicationsSection({ onCopyBibtex }) {
         <div className="relative w-full">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted" size={15} />
           <input
-            type="text"
-            className="w-full bg-[var(--bg-input)] border border-[var(--border-main)] focus:border-[var(--accent-crimson)] rounded-xl py-2.5 pl-10 pr-9 theme-title text-xs sm:text-sm placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-rose-500/20 transition-all shadow-sm"
+            type="search"
+            aria-label="Search publications"
+            className="w-full bg-[var(--bg-input)] border border-[var(--border-main)] focus:border-[var(--accent-crimson)] rounded-xl py-2.5 pl-10 pr-9 theme-title text-xs sm:text-sm placeholder:text-[var(--text-subtle)] transition-all shadow-sm"
             placeholder="Search papers by keyword, title, conference, or algorithm..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
           {searchQuery && (
             <button 
+              type="button"
+              aria-label="Clear publication search"
               onClick={() => setSearchQuery('')}
               className="absolute right-3 top-1/2 -translate-y-1/2 theme-muted hover:text-[var(--text-title)] p-1"
             >
-              <X size={14} />
+              <X size={14} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -65,11 +68,13 @@ export default function PublicationsSection({ onCopyBibtex }) {
           {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
+              aria-pressed={selectedCategory === cat.id}
               onClick={() => setSelectedCategory(cat.id)}
               className={`
-                px-3.5 py-1 rounded-full font-mono text-xs transition-all duration-200 cursor-pointer
+                px-3.5 py-1.5 rounded-full font-mono text-xs transition-all duration-200 cursor-pointer
                 ${selectedCategory === cat.id
-                  ? 'bg-[var(--accent-crimson)] text-white font-semibold shadow-sm'
+                  ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] font-semibold shadow-sm'
                   : 'bg-[var(--bg-input)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]'}
               `}
             >

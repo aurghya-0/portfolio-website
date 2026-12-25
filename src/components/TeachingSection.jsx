@@ -1,13 +1,13 @@
 import React from 'react';
 import { COURSES } from '../data/portfolioData';
-import { BookOpenCheck, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 export default function TeachingSection({ onSelectCourse }) {
   return (
     <section id="teaching" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
       {/* Eyebrow */}
       <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
+        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]" aria-hidden="true"></span>
         <span>Teaching & Pedagogy</span>
       </div>
 
@@ -24,13 +24,22 @@ export default function TeachingSection({ onSelectCourse }) {
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono text-[10px] font-bold text-[var(--accent-gold)] bg-[var(--bg-tag)] border border-[var(--border-main)] px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-bold text-[var(--accent-gold)] bg-[var(--bg-tag)] border border-[var(--border-main)] px-2 py-0.5 rounded">
                   {course.code}
                 </span>
-                <span className="font-mono text-[11px] theme-crimson group-hover:underline flex items-center gap-1 font-medium">
+                <button
+                  type="button"
+                  aria-label={`View syllabus for ${course.name}`}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectCourse && onSelectCourse(course);
+                  }}
+                  className="font-mono text-xs theme-crimson group-hover:underline flex items-center gap-1 font-medium cursor-pointer rounded py-1 -my-1"
+                >
                   <span>View Syllabus</span>
-                  <ExternalLink size={12} />
-                </span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </button>
               </div>
 
               <h3 className="font-['Newsreader'] text-lg sm:text-xl font-semibold theme-title mb-2.5 group-hover:text-[var(--accent-crimson)] transition-colors flex items-center justify-between">
@@ -47,7 +56,7 @@ export default function TeachingSection({ onSelectCourse }) {
                 {course.tags.map((tag, tagIdx) => (
                   <span 
                     key={tagIdx}
-                    className="font-mono text-[10px] sm:text-[11px] bg-[var(--bg-input)] theme-body px-2 py-0.5 rounded border border-[var(--border-main)]"
+                    className="font-mono text-xs bg-[var(--bg-input)] theme-body px-2 py-0.5 rounded border border-[var(--border-main)]"
                   >
                     {tag}
                   </span>

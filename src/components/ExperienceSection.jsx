@@ -24,7 +24,7 @@ export default function ExperienceSection() {
 
             {/* Date Tag */}
             <div className="font-mono text-xs font-semibold text-[var(--accent-gold)] mb-1 flex items-center gap-1.5">
-              <Briefcase size={12} />
+              <Briefcase size={12} aria-hidden="true" />
               <span>{exp.period}</span>
             </div>
 
@@ -35,15 +35,15 @@ export default function ExperienceSection() {
 
             {/* Institution */}
             <div className="text-xs sm:text-sm font-medium text-[var(--accent-crimson)] mb-3 flex items-center gap-1.5">
-              <Building size={13} className="opacity-80 text-[var(--accent-gold)]" />
+              <Building size={12} className="opacity-80 text-[var(--accent-gold)]" aria-hidden="true" />
               <span>{exp.institution}</span>
             </div>
 
             {/* Bullets */}
             <ul className="space-y-1.5 text-xs sm:text-sm theme-body">
               {exp.bullets.map((bullet, bulletIdx) => (
-                <li key={bulletIdx} className="flex items-start gap-2">
-                  <CheckCircle2 size={14} className="text-[var(--accent-crimson)] shrink-0 mt-0.5" />
+                <li key={bulletIdx} className="flex items-start gap-1.5">
+                  <CheckCircle2 size={12} className="text-[var(--accent-crimson)] shrink-0 mt-[3px]" aria-hidden="true" />
                   <span className="leading-relaxed">{bullet}</span>
                 </li>
               ))}
