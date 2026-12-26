@@ -36,6 +36,19 @@ export const SYLLABUS_NAV = [
   { code: "CSE-700", label: "Office Hours", id: "contact" }
 ];
 
+export const DECK_SLIDES = [
+  { id: "cover", label: "Cover", short: "Cover", index: "00", tone: "blue" },
+  { id: "orientation", label: "Orientation", short: "Orientation", index: "01", tone: "paper" },
+  { id: "publications", label: "Research & Papers", short: "Research", index: "02", tone: "blue" },
+  { id: "teaching", label: "Courses & Pedagogy", short: "Courses", index: "03", tone: "paper" },
+  { id: "courseware", label: "Courseware Portals", short: "Courseware", index: "04", tone: "red" },
+  { id: "experience", label: "Appointments", short: "Appointments", index: "05", tone: "paper" },
+  { id: "leadership", label: "Service & Clubs", short: "Service", index: "06", tone: "blue" },
+  { id: "opensource", label: "Open Source", short: "Open Source", index: "07", tone: "paper" },
+  { id: "toolkit", label: "Qualifications & Skills", short: "Skills", index: "08", tone: "blue" },
+  { id: "contact", label: "Office Hours", short: "Contact", index: "09", tone: "red" }
+];
+
 export const COURSEWARE_SITES = [
   {
     id: "kernelcraft-os",

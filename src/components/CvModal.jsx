@@ -13,7 +13,7 @@ export default function CvModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--overlay)] ">
       {/* Backdrop click to close */}
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -23,7 +23,7 @@ export default function CvModal({ isOpen, onClose }) {
         aria-modal="true"
         aria-labelledby="cv-modal-title"
         tabIndex={-1}
-        className="relative w-full max-w-4xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col my-auto"
+        className="relative w-full max-w-4xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col my-auto"
       >
         {/* Top Control Bar */}
         <div className="px-6 py-3.5 border-b border-[var(--border-main)] bg-[var(--bg-input)] flex items-center justify-between gap-4">
@@ -51,7 +51,7 @@ export default function CvModal({ isOpen, onClose }) {
               <img 
                 src={AUTHOR_INFO.avatarUrl} 
                 alt={`Portrait of ${AUTHOR_INFO.name}`} 
-                className="w-20 h-24 sm:w-24 sm:h-28 object-cover rounded-xl border border-[var(--border-main)] shadow-md shrink-0 print:w-20 print:h-24 print:rounded-md print:shadow-none print:border-none"
+                className="w-20 h-24 sm:w-24 sm:h-28 object-cover rounded-xl border border-[var(--border-main)] shrink-0 print:w-20 print:h-24 print:rounded-md print:-none print:border-none"
                 onError={(e) => { e.currentTarget.src = "/profile.jpg"; }}
               />
               <div>

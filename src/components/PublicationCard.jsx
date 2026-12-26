@@ -8,11 +8,13 @@ export default function PublicationCard({ pub, onCopyBibtex }) {
 
   const handleCopy = () => {
     const finish = (ok) => {
-      setCopied(ok);
-      if (onCopyBibtex) {
-        onCopyBibtex(ok ? 'BibTeX citation copied to clipboard!' : 'Copy unavailable — select the BibTeX text and copy manually.');
+      if (ok) {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+        if (onCopyBibtex) onCopyBibtex('BibTeX citation copied to clipboard');
+      } else {
+        if (onCopyBibtex) onCopyBibtex('Could not copy — select the BibTeX text manually');
       }
-      if (ok) setTimeout(() => setCopied(false), 2500);
     };
 
     if (!navigator.clipboard?.writeText) {
@@ -20,87 +22,74 @@ export default function PublicationCard({ pub, onCopyBibtex }) {
       return;
     }
 
-    navigator.clipboard.writeText(pub.bibtex).then(() => finish(true)).catch(() => finish(false));
+    navigator.clipboard
+      .writeText(pub.bibtex)
+      .then(() => finish(true))
+      .catch(() => finish(false));
   };
 
   return (
-    <article className="glass-card p-5 sm:p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1 mb-4">
-      {/* Venue & Year Badges */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
-        <span className="font-mono text-xs font-bold text-[var(--accent-gold)] bg-[var(--bg-tag)] border border-[var(--border-main)] px-2.5 py-0.5 rounded-md flex items-center gap-1.5">
+    <article className="flat-card flex flex-col p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="chip font-semibold">
           <Calendar size={12} aria-hidden="true" />
           {pub.year}
         </span>
-        <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-crimson)] bg-[var(--bg-tag)] border border-[var(--border-main)] px-2.5 py-0.5 rounded-md flex items-center gap-1.5 font-semibold">
-          <Bookmark size={11} aria-hidden="true" />
+        <span className="chip">
+          <Bookmark size={12} aria-hidden="true" />
           {pub.venueTag}
         </span>
       </div>
 
-      {/* Paper Title */}
-      <h3 className="font-serif text-xl sm:text-2xl font-semibold theme-title mb-2 leading-snug">
+      <h3 className="font-heading text-[1.35rem] font-extrabold leading-tight text-[var(--text-title)]">
         {pub.title}
       </h3>
 
-      {/* Journal / Conference Name */}
-      <div className="text-xs italic theme-muted mb-4">
-        {pub.journal}
-      </div>
+      <p className="mt-2 font-mono text-sm leading-snug text-[var(--text-muted)]">{pub.journal}</p>
 
-      {/* Action Buttons */}
-      <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-[var(--border-main)]">
-        <button 
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        <button
           type="button"
           aria-expanded={showAbstract}
           aria-controls={`pub-abstract-${pub.id}`}
-          onClick={() => setShowAbstract(!showAbstract)}
-          className={`
-            px-3 py-1.5 rounded-lg font-mono text-xs flex items-center gap-1.5 transition-all duration-200 cursor-pointer
-            ${showAbstract 
-              ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] font-semibold shadow-sm' 
-              : 'bg-[var(--bg-input)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)]'}
-          `}
+          onClick={() => setShowAbstract((v) => !v)}
+          className={`btn btn-sm ${showAbstract ? 'btn-primary' : 'btn-line'}`}
         >
-          <AlignLeft size={13} aria-hidden="true" />
+          <AlignLeft size={14} aria-hidden="true" />
           <span>Abstract</span>
         </button>
 
-        <button 
+        <button
           type="button"
           aria-expanded={showBibtex}
           aria-controls={`pub-bibtex-${pub.id}`}
-          onClick={() => setShowBibtex(!showBibtex)}
-          className={`
-            px-3 py-1.5 rounded-lg font-mono text-xs flex items-center gap-1.5 transition-all duration-200 cursor-pointer
-            ${showBibtex 
-              ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] font-semibold shadow-sm' 
-              : 'bg-[var(--bg-input)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)]'}
-          `}
+          onClick={() => setShowBibtex((v) => !v)}
+          className={`btn btn-sm ${showBibtex ? 'btn-primary' : 'btn-line'}`}
         >
-          <Quote size={13} aria-hidden="true" />
+          <Quote size={14} aria-hidden="true" />
           <span>BibTeX</span>
         </button>
 
-        <button 
-          type="button"
-          onClick={handleCopy}
-          className="px-3 py-1.5 rounded-lg font-mono text-xs flex items-center gap-1.5 bg-[var(--bg-input)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)] transition-all duration-200 cursor-pointer"
-        >
-          {copied ? <Check size={13} className="text-[var(--accent-crimson)] font-bold" aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-          <span>{copied ? 'Copied!' : 'Copy Citation'}</span>
+        <button type="button" onClick={handleCopy} className="btn btn-line btn-sm">
+          {copied ? <Check size={14} className="text-[var(--accent-red)]" aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+          <span>{copied ? 'Copied' : 'Copy Citation'}</span>
         </button>
       </div>
 
-      {/* Abstract Drawer */}
       {showAbstract && (
-        <div id={`pub-abstract-${pub.id}`} className="mt-4 p-4 rounded-xl bg-[var(--bg-input)] border border-[var(--border-main)] text-xs theme-body leading-relaxed">
+        <div
+          id={`pub-abstract-${pub.id}`}
+          className="deck-rule mt-4 pt-4 text-base leading-relaxed text-[var(--text-body)]"
+        >
           {pub.abstract}
         </div>
       )}
 
-      {/* BibTeX Code Panel */}
       {showBibtex && (
-        <pre id={`pub-bibtex-${pub.id}`} className="mt-4 p-4 rounded-xl bg-[var(--bg-code)] text-[var(--accent-crimson)] font-mono text-[11px] overflow-x-auto border border-[var(--border-main)] whitespace-pre-wrap">
+        <pre
+          id={`pub-bibtex-${pub.id}`}
+          className="code-block mt-4 whitespace-pre-wrap p-4"
+        >
           <code>{pub.bibtex}</code>
         </pre>
       )}

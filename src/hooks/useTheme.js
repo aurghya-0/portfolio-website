@@ -6,9 +6,7 @@ export function applyTheme(theme) {
   const root = document.documentElement;
   root.classList.remove('dark', 'light', 'theme-sepia');
 
-  if (theme === 'sepia') {
-    root.classList.add('theme-sepia');
-  } else if (theme === 'light') {
+  if (theme === 'light') {
     root.classList.add('light');
   } else if (theme === 'dark') {
     root.classList.add('dark');
@@ -21,7 +19,9 @@ export function applyTheme(theme) {
 export default function useTheme() {
   const [theme, setThemeState] = useState(() => {
     try {
-      return localStorage.getItem(STORAGE_KEY) || 'system';
+      const saved = localStorage.getItem(STORAGE_KEY);
+      // Older builds stored a sepia preference; fold it into the two-tone system.
+      return saved === 'dark' || saved === 'light' ? saved : 'system';
     } catch {
       return 'system';
     }

@@ -6,10 +6,19 @@ import ThemeToggle from '../components/ThemeToggle';
 import CommandPalette from '../components/CommandPalette';
 import PageTransitionCurtain, { navigateWithTransition } from '../components/PageTransitionCurtain';
 import useTheme from '../hooks/useTheme';
-import { 
-  ArrowLeft, Search, Globe, Github, ExternalLink, Sparkles, 
-  CheckCircle2, Monitor
+import {
+  ArrowLeft, Search, Globe, Github, ExternalLink, Sparkles,
+  CheckCircle2, Monitor,
 } from 'lucide-react';
+
+const CATEGORIES = [
+  'All',
+  'Operating Systems',
+  'Python & Data Science',
+  'Python & Data Mining',
+  'C & Systems Programming',
+  'Java & OOP',
+];
 
 export default function CoursewareApp() {
   const [query, setQuery] = useState('');
@@ -34,287 +43,243 @@ export default function CoursewareApp() {
 
   const handleBackToPortfolio = (e) => {
     e.preventDefault();
-    navigateWithTransition('/', setTransitionState, 'Returning to Academic Portfolio...');
+    navigateWithTransition('/', setTransitionState, 'Opening Academic Portfolio...');
   };
 
-  const categories = ['All', 'Operating Systems', 'Python & Data Science', 'Python & Data Mining', 'C & Systems Programming', 'Java & OOP'];
-
-  // Filter sites by category and search query
-  const filteredSites = COURSEWARE_SITES.filter(site => {
+  const filteredSites = COURSEWARE_SITES.filter((site) => {
     const matchesCategory = selectedCategory === 'All' || site.category === selectedCategory;
-    const matchesQuery = query.trim() === '' || 
+    const matchesQuery =
+      query.trim() === '' ||
       site.title.toLowerCase().includes(query.toLowerCase()) ||
       site.subtitle.toLowerCase().includes(query.toLowerCase()) ||
       site.courseCode.toLowerCase().includes(query.toLowerCase()) ||
-      site.techStack.some(t => t.toLowerCase().includes(query.toLowerCase()));
+      site.techStack.some((t) => t.toLowerCase().includes(query.toLowerCase()));
     return matchesCategory && matchesQuery;
   });
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] theme-body font-sans text-left relative selection:bg-[var(--accent-solid)] selection:text-[var(--accent-solid-ink)]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent-solid)] focus:text-[var(--accent-solid-ink)] focus:font-mono focus:text-xs focus:font-semibold focus:shadow-lg"
-      >
+    <div className="min-h-screen bg-[var(--bg-page)] theme-body font-sans text-left">
+      <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
       <PageTransitionCurtain isTransitioning={transitionState.active} message={transitionState.message} />
 
-      {/* Background Grid Pattern */}
-      <div className="bg-grid-pattern fixed inset-0 pointer-events-none" aria-hidden="true"></div>
-
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-[var(--bg-sidebar)] backdrop-blur-xl border-b border-[var(--border-main)] px-4 sm:px-10 py-3">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-          
-          {/* Back to Portfolio Link */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+      <header className="sticky top-0 z-40 border-b-2 border-[var(--border-main)] bg-[var(--bg-page)] px-4 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={handleBackToPortfolio}
               aria-label="Back to main portfolio"
-              className="px-2.5 sm:px-3.5 py-2 min-h-10 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title font-mono text-xs font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer group shrink-0"
+              className="btn btn-line btn-sm min-h-10 shrink-0"
             >
-              <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform text-[var(--accent-crimson)]" aria-hidden="true" />
-              <span className="hidden sm:inline">Back to Main Portfolio</span>
+              <ArrowLeft size={15} aria-hidden="true" />
+              <span className="hidden sm:inline">Back to Portfolio</span>
             </button>
 
-            <span className="hidden lg:inline-block font-mono text-xs text-[var(--accent-gold)] font-bold px-3 py-1 rounded-full bg-[var(--bg-tag)] border border-[var(--border-main)] whitespace-nowrap">
-              CSE-420 · Courseware Showcase
-            </span>
+            <span className="chip hidden lg:inline-flex">CSE-420 · Courseware Showcase</span>
           </div>
 
-          {/* Controls: Search, Theme Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search courseware portals"
-              className="px-2.5 sm:px-3 py-2 min-h-10 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-muted text-xs font-mono flex items-center gap-2 transition-all cursor-pointer shadow-xs"
+              className="btn btn-line btn-sm min-h-10"
               title="Spotlight Search (Cmd + K)"
             >
-              <Search size={14} className="text-[var(--accent-crimson)]" aria-hidden="true" />
-              <span className="hidden md:inline whitespace-nowrap">Search Portals...</span>
-              <kbd className="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-[var(--bg-tag)] border border-[var(--border-main)] text-[11px] font-mono">⌘K</kbd>
+              <Search size={15} aria-hidden="true" />
+              <span className="hidden md:inline">Search</span>
+              <kbd className="hidden font-mono text-[11px] text-[var(--text-muted)] sm:inline">⌘K</kbd>
             </button>
 
             <ThemeToggle theme={theme} onThemeChange={handleThemeChange} />
           </div>
-
         </div>
       </header>
 
-      {/* Main Page Showcase Content */}
-      <main id="main-content" tabIndex={-1} className="max-w-7xl mx-auto px-6 sm:px-10 py-10 space-y-10 relative z-10">
-        
-        {/* Page Hero Title Banner */}
-        <div className="glass-card p-8 sm:p-10 rounded-3xl border border-[var(--border-main)] shadow-xl relative overflow-hidden bg-[var(--bg-card)]/70">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-[var(--glow-orb)] rounded-full blur-3xl pointer-events-none opacity-40" aria-hidden="true"></div>
-
-          <div className="relative z-10 space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-tag)] border border-[var(--border-main)] theme-crimson font-mono text-xs font-bold shadow-xs">
-              <Globe size={14} className="text-[var(--accent-gold)]" aria-hidden="true" />
-              <span>ACADEMIC COURSEWARE & LABORATORY PORTALS</span>
-            </div>
-
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl theme-title tracking-tight leading-tight">
-              Coursework Mini-Websites & Interactive Labs
-            </h1>
-
-            <p className="text-sm sm:text-base theme-heading leading-relaxed font-sans font-medium">
-              A curated directory of dedicated mini-websites, interactive laboratory visualizers, courseware documentation portals, and open-source codebases developed by <span className="theme-title font-bold">{AUTHOR_INFO.name}</span> for undergraduate Computer Science & Engineering instruction under the MAKAUT curriculum.
+      <main id="main-content" tabIndex={-1}>
+        {/* Blue hero band */}
+        <section className="tone-blue px-6 pb-14 pt-14 sm:px-10 lg:pb-20 lg:pt-20">
+          <div className="mx-auto max-w-[1240px]">
+            <p className="font-mono text-sm uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              Academic Courseware &amp; Laboratory Portals
             </p>
 
-            {/* Showcase Quick Stats Badges */}
-            <div className="pt-4 flex flex-wrap items-center gap-3">
-              <div className="px-3.5 py-1.5 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] font-mono text-xs theme-title font-bold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]" aria-hidden="true"></span>
+            <h1 className="mt-3 font-display text-[clamp(2.75rem,6.5vw,5.5rem)] uppercase leading-[0.9] tracking-[-0.02em] text-white">
+              Coursework Mini-Websites
+              <br />
+              &amp; Interactive Labs
+            </h1>
+
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white sm:text-xl">
+              A curated directory of dedicated mini-websites, interactive laboratory visualizers,
+              courseware documentation portals, and open-source codebases developed by{' '}
+              <span className="font-bold">{AUTHOR_INFO.name}</span> for undergraduate Computer Science
+              &amp; Engineering instruction under the MAKAUT curriculum.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-white bg-white px-3 py-1.5 font-mono text-sm font-semibold text-[#0a1744]">
+                <span className="h-2 w-2 rounded-sm bg-[#c8172c]" aria-hidden="true" />
                 <span>{COURSEWARE_SITES.length} Dedicated Mini-Websites</span>
-              </div>
-
-              <div className="px-3.5 py-1.5 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] font-mono text-xs theme-title font-bold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[var(--accent-gold)]" aria-hidden="true"></span>
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-lg border border-white bg-white px-3 py-1.5 font-mono text-sm font-semibold text-[#0a1744]">
+                <span className="h-2 w-2 rounded-sm bg-[#1446d8]" aria-hidden="true" />
                 <span>100% GitHub Pages Hosted</span>
-              </div>
-
-              <div className="px-3.5 py-1.5 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] font-mono text-xs theme-title font-bold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]" aria-hidden="true"></span>
-                <span>Interactive Visualizers & Codebases</span>
-              </div>
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-lg border border-white bg-white px-3 py-1.5 font-mono text-sm font-semibold text-[#0a1744]">
+                <span className="h-2 w-2 rounded-sm bg-[#c8172c]" aria-hidden="true" />
+                <span>Interactive Visualizers &amp; Codebases</span>
+              </span>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Search & Category Filter Controls Bar */}
-        <div className="glass-card p-4 sm:p-5 rounded-2xl border border-[var(--border-main)] space-y-4">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-            
-            {/* Search Input Box */}
-            <div className="relative w-full lg:w-96 lg:shrink-0">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--accent-crimson)]" aria-hidden="true" />
-              <input
-                type="search"
-                aria-label="Search courseware portals"
-                placeholder="Search portals, codes..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-10 pr-16 py-2.5 rounded-xl bg-[var(--bg-tag)] border border-[var(--border-main)] focus:border-[var(--accent-crimson)] theme-title text-xs font-mono placeholder:text-[var(--text-subtle)] transition-all shadow-xs"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-[var(--accent-crimson)] hover:underline font-bold"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {/* Category Filter Pills (Clean Wrapping & No Scrollbars) */}
-            <div className="flex flex-wrap items-center gap-2 max-w-full no-scrollbar">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={selectedCategory === cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`
-                    px-3.5 py-2 rounded-xl font-mono text-xs font-semibold transition-all duration-200 cursor-pointer border whitespace-nowrap shrink-0
-                    ${selectedCategory === cat
-                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] border-[var(--accent-solid)] shadow-md'
-                      : 'bg-[var(--bg-tag)] theme-muted border-[var(--border-main)] hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]'}
-                  `}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-          </div>
-        </div>
-
-        {/* Courseware Mini-Websites Showcase Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {filteredSites.map((site) => (
-            <div
-              key={site.id}
-              className="glass-card p-6 sm:p-7 rounded-3xl border border-[var(--border-main)] hover:border-[var(--accent-crimson)]/60 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-2xl"
-            >
-              <div>
-                {/* Card Top Badge Row */}
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="px-3 py-1 rounded-md bg-[var(--bg-tag)] border border-[var(--border-main)] text-[var(--accent-crimson)] font-mono text-xs font-bold uppercase tracking-wider">
-                    {site.badge}
-                  </span>
-                  <span className="font-mono text-xs font-bold theme-gold bg-[var(--bg-tag)] px-3 py-1 rounded border border-[var(--border-main)]">
-                    {site.courseCode}
-                  </span>
-                </div>
-
-                {/* Title & Subtitle */}
-                <h2 className="font-display font-bold text-xl sm:text-2xl theme-title mb-1.5 group-hover:text-[var(--accent-crimson)] transition-colors leading-tight">
-                  {site.title}
-                </h2>
-                <p className="text-xs sm:text-sm font-mono text-[var(--accent-crimson)] mb-4 font-semibold">
-                  {site.subtitle}
-                </p>
-
-                <p className="text-xs sm:text-sm theme-body leading-relaxed mb-5 font-sans">
-                  {site.desc}
-                </p>
-
-                {/* Features Bullet Points */}
-                <div className="space-y-2 mb-6 pt-4 border-t border-[var(--border-main)]">
-                  <div className="text-xs font-mono uppercase tracking-wider text-[var(--accent-gold)] font-bold mb-1 flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-[var(--accent-crimson)]" aria-hidden="true" />
-                    <span>Interactive Features & Codebase</span>
-                  </div>
-                  {site.features.map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2 text-xs theme-heading font-medium">
-                      <CheckCircle2 size={14} className="text-[var(--accent-crimson)] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span className="leading-snug">{feat}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Tech Stack Pills */}
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                  {site.techStack.map((tech, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="px-2.5 py-1 rounded-md bg-[var(--bg-tag)] border border-[var(--border-main)] font-mono text-xs theme-title font-medium"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Action Footer Bar */}
-              <div className="pt-4 border-t border-[var(--border-main)] space-y-3">
-                
-                {/* Primary Button: Live Preview Inside Modal */}
-                <button
-                  type="button"
-                  onClick={() => setPreviewSite(site)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[var(--bg-tag)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-crimson font-mono text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer group/btn"
-                >
-                  <Monitor size={15} aria-hidden="true" />
-                  <span>Interactive Live Preview (In-Page)</span>
-                </button>
-
-                {/* Secondary External Links Bar */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={site.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-2 px-3 rounded-xl bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] hover:opacity-90 text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap"
-                  >
-                    <Globe size={14} aria-hidden="true" />
-                    <span>Open Live Site</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
-
-                  <a
-                    href={site.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-2 px-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-title font-mono text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
-                  >
-                    <Github size={14} aria-hidden="true" />
-                    <span>Repository</span>
-                  </a>
-
+        {/* Controls & cards */}
+        <section className="px-6 pb-12 pt-8 sm:px-10 lg:pt-10">
+          <div className="mx-auto max-w-[1240px]">
+            <div className="mb-8 flex flex-col gap-4">
+              <div className="relative w-full lg:max-w-md">
+                <Search
+                  size={17}
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  aria-label="Search courseware portals"
+                  placeholder="Search portals, codes, tech..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="field pl-10 pr-16"
+                />
+                {query && (
                   <button
                     type="button"
-                    onClick={() => setDetailSite(site)}
-                    className="py-2 px-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-title font-mono text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
-                    title="View Full Syllabus Details"
+                    onClick={() => setQuery('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md px-1.5 py-1 font-mono text-xs font-semibold text-[var(--accent-red)] hover:underline"
                   >
-                    Details
+                    Clear
                   </button>
-                </div>
-
+                )}
               </div>
 
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter courseware by subject">
+                {CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={selectedCategory === cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`btn btn-sm ${selectedCategory === cat ? 'btn-primary' : 'btn-line'}`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
 
+            <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+              {filteredSites.map((site) => (
+                <article key={site.id} className="flat-card flex flex-col p-6">
+                  <div>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                      <span className="chip font-semibold uppercase tracking-wide">{site.badge}</span>
+                      <span className="chip">{site.courseCode}</span>
+                    </div>
+
+                    <h2 className="font-heading text-[1.5rem] font-extrabold leading-tight text-[var(--text-title)]">
+                      {site.title}
+                    </h2>
+                    <p className="mt-1.5 font-mono text-sm leading-snug text-[var(--text-muted)]">
+                      {site.subtitle}
+                    </p>
+
+                    <p className="deck-body mt-3 text-[1rem]">{site.desc}</p>
+
+                    <div className="mt-4 space-y-2 border-t border-[var(--border-main)] pt-4">
+                      <div className="mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-red)]">
+                        <Sparkles size={14} aria-hidden="true" />
+                        <span>Interactive Features &amp; Codebase</span>
+                      </div>
+                      {site.features.map((feat, fIdx) => (
+                        <div key={fIdx} className="flex items-start gap-2 text-base leading-snug text-[var(--text-body)]">
+                          <CheckCircle2 size={15} className="mt-1 shrink-0 text-[var(--accent-red)]" aria-hidden="true" />
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {site.techStack.map((tech, tIdx) => (
+                        <span key={tIdx} className="chip">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="deck-rule mt-auto space-y-3 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewSite(site)}
+                      className="btn btn-line w-full"
+                    >
+                      <Monitor size={15} aria-hidden="true" />
+                      <span>Interactive Live Preview (In-Page)</span>
+                    </button>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={site.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary whitespace-nowrap"
+                      >
+                        <Globe size={14} aria-hidden="true" />
+                        <span>Open Live Site</span>
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
+
+                      <a
+                        href={site.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-line whitespace-nowrap"
+                      >
+                        <Github size={14} aria-hidden="true" />
+                        <span>Repository</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => setDetailSite(site)}
+                        className="btn btn-line whitespace-nowrap"
+                        title="View Full Syllabus Details"
+                      >
+                        Details
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* Page Footer */}
-      <footer className="mt-16 py-8 px-6 border-t border-[var(--border-main)] text-center font-mono text-xs theme-muted">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="border-t-2 border-[var(--border-main)] px-6 py-8">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-4 font-mono text-sm text-[var(--text-muted)] sm:flex-row">
           <span>{AUTHOR_INFO.name} — Academic Courseware Directory</span>
           <button
             type="button"
             onClick={handleBackToPortfolio}
-            className="inline-flex items-center min-h-11 px-2 -mx-2 py-2 theme-crimson hover:underline font-bold cursor-pointer"
+            className="btn btn-line btn-sm min-h-11"
           >
-            ← Back to Academic Portfolio
+            <ArrowLeft size={15} aria-hidden="true" />
+            <span>Back to Academic Portfolio</span>
           </button>
         </div>
       </footer>

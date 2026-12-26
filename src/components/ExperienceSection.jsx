@@ -1,56 +1,45 @@
 import React from 'react';
 import { EXPERIENCE } from '../data/portfolioData';
-import { Briefcase, Building, CheckCircle2 } from 'lucide-react';
+import { Briefcase, Building } from 'lucide-react';
+import SlideHeading from './SlideHeading';
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Career History</span>
-      </div>
+    <section className="slide-inner">
+      <SlideHeading index="05">
+        Academic Appointments
+        <br />
+        &amp; Industry Experience
+      </SlideHeading>
 
-      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-10 tracking-tight">
-        Academic Appointments & Industry Experience
-      </h2>
-
-      {/* Timeline */}
-      <div className="relative pl-6 border-l-2 border-[var(--border-main)] space-y-9 ml-2">
+      <ol className="grid gap-x-12 gap-y-7 md:grid-cols-2">
         {EXPERIENCE.map((exp, idx) => (
-          <div key={idx} className="relative group">
-            {/* Dot Node */}
-            <div className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--bg-page)] border-2 border-[var(--accent-crimson)] group-hover:scale-125 group-hover:bg-[var(--accent-crimson)] transition-all duration-300 shadow-sm" />
-
-            {/* Date Tag */}
-            <div className="font-mono text-xs font-semibold text-[var(--accent-gold)] mb-1 flex items-center gap-1.5">
-              <Briefcase size={12} aria-hidden="true" />
+          <li key={idx} className="border-t-2 border-[var(--border-main)] pt-4">
+            <div className="mb-1 flex items-center gap-1.5 font-mono text-sm font-medium text-[var(--accent-red)]">
+              <Briefcase size={14} aria-hidden="true" />
               <span>{exp.period}</span>
             </div>
 
-            {/* Role Title */}
-            <h3 className="font-serif text-xl font-semibold theme-title mb-0.5 group-hover:text-[var(--accent-crimson)] transition-colors">
+            <h3 className="font-heading text-[1.45rem] font-extrabold leading-tight text-[var(--text-title)]">
               {exp.role}
             </h3>
 
-            {/* Institution */}
-            <div className="text-xs sm:text-sm font-medium text-[var(--accent-crimson)] mb-3 flex items-center gap-1.5">
-              <Building size={12} className="opacity-80 text-[var(--accent-gold)]" aria-hidden="true" />
+            <div className="mt-1.5 flex items-center gap-1.5 text-base font-medium text-[var(--accent-blue)]">
+              <Building size={15} className="shrink-0" aria-hidden="true" />
               <span>{exp.institution}</span>
             </div>
 
-            {/* Bullets */}
-            <ul className="space-y-1.5 text-xs sm:text-sm theme-body">
+            <ul className="mt-3 space-y-1.5">
               {exp.bullets.map((bullet, bulletIdx) => (
-                <li key={bulletIdx} className="flex items-start gap-1.5">
-                  <CheckCircle2 size={12} className="text-[var(--accent-crimson)] shrink-0 mt-[3px]" aria-hidden="true" />
-                  <span className="leading-relaxed">{bullet}</span>
+                <li key={bulletIdx} className="flex items-start gap-2.5 text-base leading-relaxed text-[var(--text-body)]">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-sm bg-[var(--accent-red)]" aria-hidden="true" />
+                  <span>{bullet}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

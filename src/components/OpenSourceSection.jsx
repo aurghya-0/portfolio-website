@@ -1,59 +1,55 @@
 import React from 'react';
 import { OPEN_SOURCE, PROJECTS } from '../data/portfolioData';
-import { Package, ExternalLink, FolderGit2 } from 'lucide-react';
+import { ExternalLink, Package, FolderGit2 } from 'lucide-react';
+import SlideHeading from './SlideHeading';
 
 export default function OpenSourceSection() {
   return (
-    <section id="opensource" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Open Source & Projects</span>
-      </div>
+    <section className="slide-inner">
+      <SlideHeading index="07">
+        Open Source
+        <br />
+        &amp; Personal Projects
+      </SlideHeading>
 
-      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-8 tracking-tight">
-        Open Source Contributions & Personal Projects
-      </h2>
-
-      <div className="mb-10">
-        <div className="font-mono text-xs tracking-wider uppercase text-[var(--accent-gold)] pb-2 mb-4 border-b border-[var(--border-main)] flex items-center gap-2 font-semibold">
-          <Package size={15} className="text-[var(--accent-crimson)]" />
+      <div>
+        <h3 className="mb-3 flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-red)]">
+          <Package size={16} aria-hidden="true" />
           <span>Open Source Contributions</span>
-        </div>
+        </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {OPEN_SOURCE.map((item, idx) => (
             <a
               key={idx}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 group block"
+              className="flat-card flex flex-col gap-1 p-4"
             >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
-                    {item.platform} · {item.year}
-                  </div>
-                  <h3 className="font-serif text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
-                    {item.name}
-                  </h3>
-                </div>
-                <ExternalLink size={14} className="text-[var(--accent-gold)] shrink-0 mt-1 opacity-60 group-hover:opacity-100 transition-opacity" />
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                  {item.platform} · {item.year}
+                </span>
+                <ExternalLink size={14} className="mt-0.5 shrink-0 text-[var(--accent-blue)]" aria-hidden="true" />
               </div>
-              <p className="text-xs theme-muted mb-2 font-medium">{item.role}</p>
-              <p className="text-xs theme-body leading-relaxed">{item.desc}</p>
+              <h4 className="font-heading text-[1.2rem] font-extrabold leading-tight text-[var(--text-title)]">
+                {item.name}
+              </h4>
+              <p className="font-mono text-xs text-[var(--accent-blue)]">{item.role}</p>
+              <p className="mt-1 text-[0.95rem] leading-relaxed text-[var(--text-body)]">{item.desc}</p>
             </a>
           ))}
         </div>
       </div>
 
-      <div>
-        <div className="font-mono text-xs tracking-wider uppercase text-[var(--accent-gold)] pb-2 mb-4 border-b border-[var(--border-main)] flex items-center gap-2 font-semibold">
-          <FolderGit2 size={15} className="text-[var(--accent-crimson)]" />
+      <div className="mt-8">
+        <h3 className="mb-3 flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-red)]">
+          <FolderGit2 size={16} aria-hidden="true" />
           <span>Projects</span>
-        </div>
+        </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {PROJECTS.map((project, idx) => {
             const CardWrapper = project.url ? 'a' : 'div';
             const isInternal = project.url?.startsWith('/');
@@ -64,26 +60,20 @@ export default function OpenSourceSection() {
               : {};
 
             return (
-              <CardWrapper
-                key={idx}
-                {...linkProps}
-                className="glass-card p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 group block"
-              >
-                <div className="flex items-start justify-between gap-3 mb-2">
-                  <div>
-                    <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent-crimson)] mb-1 font-semibold">
-                      {project.period}
-                    </div>
-                    <h3 className="font-serif text-lg font-semibold theme-title group-hover:text-[var(--accent-crimson)] transition-colors">
-                      {project.name}
-                    </h3>
-                  </div>
+              <CardWrapper key={idx} {...linkProps} className="flat-card flex flex-col gap-1 p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                    {project.period}
+                  </span>
                   {project.url && (
-                    <ExternalLink size={14} className="text-[var(--accent-gold)] shrink-0 mt-1 opacity-60 group-hover:opacity-100 transition-opacity" />
+                    <ExternalLink size={14} className="mt-0.5 shrink-0 text-[var(--accent-blue)]" aria-hidden="true" />
                   )}
                 </div>
-                <p className="text-xs theme-muted mb-2 font-medium">{project.type}</p>
-                <p className="text-xs theme-body leading-relaxed">{project.desc}</p>
+                <h4 className="font-heading text-[1.2rem] font-extrabold leading-tight text-[var(--text-title)]">
+                  {project.name}
+                </h4>
+                <p className="font-mono text-xs text-[var(--accent-blue)]">{project.type}</p>
+                <p className="mt-1 text-[0.95rem] leading-relaxed text-[var(--text-body)]">{project.desc}</p>
               </CardWrapper>
             );
           })}

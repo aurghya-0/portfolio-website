@@ -9,9 +9,9 @@ export default function Toast({ message }) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] text-[var(--accent-solid-ink)] font-mono text-xs font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 border border-[var(--border-main)]"
+      className="fixed bottom-20 right-4 z-[90] flex items-center gap-2 rounded-xl border-2 border-[var(--border-main)] bg-[var(--accent-solid)] px-4 py-3 font-mono text-sm font-semibold text-[var(--accent-solid-ink)] sm:bottom-6 sm:right-6"
     >
-      <CheckCircle2 size={16} className="text-[var(--accent-solid-ink)]" aria-hidden="true" />
+      <CheckCircle2 size={16} aria-hidden="true" />
       <span>{message}</span>
     </div>
   );

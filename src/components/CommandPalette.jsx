@@ -133,7 +133,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     : undefined;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/70 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-[var(--overlay)] ">
       {/* Click backdrop to close */}
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -143,7 +143,7 @@ export default function CommandPalette({ isOpen, onClose }) {
         aria-modal="true"
         aria-label="Portfolio search"
         tabIndex={-1}
-        className="relative w-full max-w-xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col"
+        className="relative w-full max-w-xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl overflow-hidden z-10 flex flex-col"
       >
         {/* Search Input Bar */}
         <div className="flex items-center px-4 border-b border-[var(--border-main)] bg-[var(--bg-input)]">
@@ -198,7 +198,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                   className={`
                     flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all duration-150
                     ${isSelected 
-                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] shadow-sm' 
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] ' 
                       : 'hover:bg-[var(--bg-card-hover)]'}
                   `}
                 >

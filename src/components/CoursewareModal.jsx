@@ -15,7 +15,7 @@ export default function CoursewareModal({ site, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8">
       {/* Backdrop Overlay */}
       <div 
-        className="fixed inset-0 bg-black/70 backdrop-blur-md"
+        className="fixed inset-0 bg-[var(--overlay)] "
         onClick={onClose}
         aria-hidden="true"
       />
@@ -27,11 +27,11 @@ export default function CoursewareModal({ site, onClose }) {
         aria-modal="true"
         aria-labelledby="courseware-modal-title"
         tabIndex={-1}
-        className="relative w-full max-w-4xl max-h-[90vh] bg-[var(--bg-page)] border border-[var(--border-main)] rounded-3xl shadow-2xl overflow-y-auto flex flex-col justify-between z-10 text-left font-sans"
+        className="relative w-full max-w-4xl max-h-[90vh] bg-[var(--bg-page)] border border-[var(--border-main)] rounded-3xl overflow-y-auto flex flex-col justify-between z-10 text-left font-sans"
       >
         
         {/* Modal Top Control Bar */}
-        <div className="sticky top-0 z-20 px-6 sm:px-8 py-4 bg-[var(--bg-sidebar)] backdrop-blur-xl border-b border-[var(--border-main)] flex items-center justify-between gap-4">
+        <div className="sticky top-0 z-20 px-6 sm:px-8 py-4 bg-[var(--bg-sidebar)] border-b border-[var(--border-main)] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="px-2.5 py-1 rounded-md bg-[var(--bg-tag)] border border-[var(--border-main)] text-[var(--accent-crimson)] font-mono text-xs font-bold uppercase tracking-wider">
               {site.courseCode}
@@ -45,7 +45,7 @@ export default function CoursewareModal({ site, onClose }) {
             type="button"
             data-autofocus
             onClick={onClose}
-            className="p-2 min-w-10 min-h-10 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title transition-all cursor-pointer shadow-xs"
+            className="p-2 min-w-10 min-h-10 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-input)] border border-[var(--border-main)] theme-title transition-all cursor-pointer "
             title="Close (Esc)"
             aria-label="Close courseware details"
           >
@@ -70,7 +70,7 @@ export default function CoursewareModal({ site, onClose }) {
           </div>
 
           {/* Quick Action Links Bar */}
-          <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-main)] flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-main)] flex flex-wrap items-center justify-between gap-4 ">
             <div className="flex items-center gap-2">
               <Globe size={18} className="text-[var(--accent-crimson)]" />
               <span className="font-mono text-xs theme-heading font-semibold">Live GitHub Pages Mini-Website</span>
@@ -81,7 +81,7 @@ export default function CoursewareModal({ site, onClose }) {
                 href={site.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] hover:opacity-90 text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 rounded-xl bg-[var(--accent-solid)] hover:bg-[var(--accent-solid-hover)] text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-2 transition-all active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <span>Launch Live Site</span>
                 <ExternalLink size={14} />
@@ -166,7 +166,7 @@ export default function CoursewareModal({ site, onClose }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="sticky bottom-0 z-20 px-6 sm:px-8 py-4 bg-[var(--bg-sidebar)] backdrop-blur-xl border-t border-[var(--border-main)] flex items-center justify-between font-mono text-xs theme-muted">
+        <div className="sticky bottom-0 z-20 px-6 sm:px-8 py-4 bg-[var(--bg-sidebar)] border-t border-[var(--border-main)] flex items-center justify-between font-mono text-xs theme-muted">
           <span>{site.title}</span>
           <button
             type="button"

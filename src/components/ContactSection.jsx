@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { AUTHOR_INFO } from '../data/portfolioData';
-import { Mail, MessageSquare } from 'lucide-react';
+import { Mail, MessageSquare, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, XIcon, InstagramIcon } from './BrandIcons';
+import SlideHeading from './SlideHeading';
 
 export default function ContactSection() {
   const formRef = useRef(null);
@@ -12,13 +13,13 @@ export default function ContactSection() {
     if (!target) return;
 
     let cancelled = false;
-    const scriptUrl = "https://tally.so/widgets/embed.js";
+    const scriptUrl = 'https://tally.so/widgets/embed.js';
 
     const loadTally = () => {
       if (cancelled) return;
       const existingScript = document.querySelector(`script[src="${scriptUrl}"]`);
       if (!existingScript) {
-        const script = document.createElement("script");
+        const script = document.createElement('script');
         script.src = scriptUrl;
         script.async = true;
         document.body.appendChild(script);
@@ -32,12 +33,15 @@ export default function ContactSection() {
       return;
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        observer.disconnect();
-        loadTally();
-      }
-    }, { rootMargin: '300px 0px' });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadTally();
+        }
+      },
+      { rootMargin: '300px 0px' }
+    );
 
     observer.observe(target);
     return () => {
@@ -69,125 +73,80 @@ END:VCARD`;
     document.body.removeChild(link);
   };
 
-  return (
-    <section id="contact" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-none">
-      {/* Eyebrow */}
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase font-semibold">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-          <span>Communication</span>
-        </div>
+  const channels = [
+    { label: 'Email', value: 'adkundu', href: `mailto:${AUTHOR_INFO.email}`, Icon: Mail, external: false },
+    { label: 'LinkedIn', value: 'aurghyadip', href: AUTHOR_INFO.linkedin, Icon: LinkedinIcon, external: true },
+    { label: 'GitHub', value: 'aurghya-0', href: AUTHOR_INFO.github, Icon: GithubIcon, external: true },
+    { label: 'Twitter', value: 'aurghyadip', href: AUTHOR_INFO.twitter, Icon: XIcon, external: true },
+    { label: 'Instagram', value: 'aurghyadip', href: AUTHOR_INFO.instagram, Icon: InstagramIcon, external: true },
+  ];
 
+  return (
+    <section className="slide-inner">
+      <SlideHeading index="09">
+        Office Hours &amp;
+        <br />
+        Academic Inquiries
+      </SlideHeading>
+
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <p className="deck-body max-w-2xl">
+          Open to collaborative research projects, guest lectures, curriculum advisory, and academic
+          roles. Students and researchers can get in touch via email, LinkedIn, or the form below.
+        </p>
         <button
+          type="button"
           onClick={handleDownloadVCard}
-          className="px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-crimson)] theme-body hover:text-[var(--accent-crimson)] font-mono text-xs flex items-center gap-1.5 transition-all duration-200 shadow-sm cursor-pointer"
+          className="btn btn-primary"
           title="Download contact details as .vcf file"
         >
-          <Mail size={12} className="text-[var(--accent-crimson)]" />
+          <Download size={15} aria-hidden="true" />
           <span>Save Contact (.vcf)</span>
         </button>
       </div>
 
-      <div className="relative rounded-2xl p-6 sm:p-10 bg-gradient-to-br from-[var(--bg-surface)] to-[var(--bg-page)] border border-[var(--border-main)] shadow-lg overflow-hidden">
-        {/* Decorative Glow Orb */}
-        <div className="absolute -bottom-20 -right-20 w-72 h-72 bg-[var(--glow-orb)] rounded-full blur-3xl pointer-events-none" />
-
-        <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-3 tracking-tight">
-          Office Hours & Academic Inquiries
-        </h2>
-        <p className="text-xs sm:text-sm theme-body max-w-2xl mb-6 leading-relaxed">
-          Open to collaborative research projects, guest lectures, curriculum advisory, and academic roles. Students and researchers can get in touch via email, LinkedIn, or the form below.
-        </p>
-
-        {/* Contact Links Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 mb-8">
-          <a 
-            href={`mailto:${AUTHOR_INFO.email}`} 
-            className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        {channels.map(({ label, value, href, Icon, external }) => (
+          <a
+            key={label}
+            href={href}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="flat-card flex items-center gap-2.5 p-3.5"
           >
-            <Mail className="w-4 h-4 text-[var(--accent-crimson)] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true" />
-            <div className="min-w-0">
-              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">Email</span>
-              <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">adkundu</span>
-            </div>
+            <Icon size={17} className="shrink-0 text-[var(--accent-red)]" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                {label}
+              </span>
+              <span className="block truncate font-heading text-base font-bold text-[var(--text-title)]">
+                {value}
+              </span>
+            </span>
           </a>
-
-          <a 
-            href={AUTHOR_INFO.linkedin} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
-          >
-            <LinkedinIcon size={16} className="text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform" />
-            <div className="min-w-0">
-              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">LinkedIn</span>
-              <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghyadip</span>
-            </div>
-          </a>
-
-          <a 
-            href={AUTHOR_INFO.github} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
-          >
-            <GithubIcon size={16} className="text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform" />
-            <div className="min-w-0">
-              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">GitHub</span>
-              <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghya-0</span>
-            </div>
-          </a>
-
-          <a 
-            href={AUTHOR_INFO.twitter} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
-          >
-            <XIcon size={16} className="text-[var(--accent-gold)] shrink-0 group-hover:scale-110 transition-transform" />
-            <div className="min-w-0">
-              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">Twitter</span>
-              <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghyadip</span>
-            </div>
-          </a>
-
-          <a 
-            href={AUTHOR_INFO.instagram} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="glass-card p-3 rounded-xl flex items-center gap-2.5 hover:border-[var(--accent-crimson)] transition-all duration-200 group"
-          >
-            <InstagramIcon size={16} className="text-[var(--accent-crimson)] shrink-0 group-hover:scale-110 transition-transform" />
-            <div className="min-w-0">
-              <span className="block font-mono text-[11px] uppercase theme-muted tracking-wider">Instagram</span>
-              <span className="text-xs font-medium theme-title truncate block group-hover:text-[var(--accent-crimson)]">aurghyadip</span>
-            </div>
-          </a>
-        </div>
-
-        {/* Tally Embedded Form Container */}
-        <div ref={formRef} className="bg-[var(--bg-card)] p-4 sm:p-6 rounded-xl border border-[var(--border-main)] mb-6 overflow-hidden shadow-sm">
-          <h3 className="font-display text-base font-semibold theme-title mb-4 flex items-center gap-2">
-            <MessageSquare size={15} className="text-[var(--accent-crimson)]" aria-hidden="true" />
-            <span>Send a Message</span>
-          </h3>
-
-          <iframe
-            data-tally-src="https://tally.so/embed/vGv75d?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-            src="https://tally.so/embed/vGv75d?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-            loading="lazy"
-            width="100%"
-            height="320"
-            className="w-full border-0 rounded-xl"
-            title="Academic Contact Form"
-          ></iframe>
-        </div>
-
-        {/* Footer Copy */}
-        <footer className="pt-5 border-t border-[var(--border-main)] font-mono text-[11px] sm:text-xs theme-muted text-center">
-          © 2026 {AUTHOR_INFO.name}. Built with React, Vite & Tailwind CSS. Designed for academic presentation & GitHub Pages.
-        </footer>
+        ))}
       </div>
+
+      <div ref={formRef} className="mt-6 rounded-xl bg-white p-4 text-[#0a1744] sm:p-6">
+        <h3 className="mb-4 flex items-center gap-2 font-heading text-xl font-extrabold text-[#0a1744]">
+          <MessageSquare size={18} className="text-[#c8172c]" aria-hidden="true" />
+          <span>Send a Message</span>
+        </h3>
+
+        <iframe
+          data-tally-src="https://tally.so/embed/vGv75d?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          src="https://tally.so/embed/vGv75d?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          loading="lazy"
+          width="100%"
+          height="320"
+          className="w-full rounded-lg border-0"
+          title="Academic Contact Form"
+        ></iframe>
+      </div>
+
+      <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[var(--border-main)] pt-4 font-mono text-xs text-[var(--text-muted)]">
+        <span>© 2026 {AUTHOR_INFO.name}. Built with React, Vite &amp; Tailwind CSS.</span>
+        <span>Designed for academic presentation &amp; GitHub Pages.</span>
+      </footer>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PUBLICATIONS } from '../data/portfolioData';
 import PublicationCard from './PublicationCard';
+import SlideHeading from './SlideHeading';
 import { Search, X, FileText } from 'lucide-react';
 
 export default function PublicationsSection({ onCopyBibtex }) {
@@ -11,13 +12,14 @@ export default function PublicationsSection({ onCopyBibtex }) {
     { id: 'all', label: 'All Papers' },
     { id: 'ai', label: 'AI & Risk Optimisation' },
     { id: 'healthcare', label: 'IoT & Healthcare' },
-    { id: 'se', label: 'Software Engineering' }
+    { id: 'se', label: 'Software Engineering' },
   ];
 
   const filteredPubs = PUBLICATIONS.filter((pub) => {
     const matchesCategory = selectedCategory === 'all' || pub.category === selectedCategory;
     const query = searchQuery.toLowerCase().trim();
-    const matchesSearch = !query || 
+    const matchesSearch =
+      !query ||
       pub.title.toLowerCase().includes(query) ||
       pub.journal.toLowerCase().includes(query) ||
       pub.venueTag.toLowerCase().includes(query) ||
@@ -27,56 +29,48 @@ export default function PublicationsSection({ onCopyBibtex }) {
   });
 
   return (
-    <section id="publications" className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-3 font-semibold">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-        <span>Scholarly Output & Research</span>
-      </div>
+    <section className="slide-inner">
+      <SlideHeading index="02">
+        Research Publications
+        <br />
+        &amp; Preprints
+      </SlideHeading>
 
-      <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title mb-6 tracking-tight">
-        Research Publications & Preprints
-      </h2>
-
-      {/* Toolbar: Search & Filter Tabs */}
-      <div className="space-y-3.5 mb-6">
-        {/* Live Search Input */}
-        <div className="relative w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted" size={15} />
+      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center">
+        <div className="relative w-full lg:max-w-md">
+          <Search
+            size={17}
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+            aria-hidden="true"
+          />
           <input
             type="search"
             aria-label="Search publications"
-            className="w-full bg-[var(--bg-input)] border border-[var(--border-main)] focus:border-[var(--accent-crimson)] rounded-xl py-2.5 pl-10 pr-9 theme-title text-xs sm:text-sm placeholder:text-[var(--text-subtle)] transition-all shadow-sm"
-            placeholder="Search papers by keyword, title, conference, or algorithm..."
+            className="field pl-10 pr-10"
+            placeholder="Search papers by title, venue or keyword..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
           {searchQuery && (
-            <button 
+            <button
               type="button"
               aria-label="Clear publication search"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 theme-muted hover:text-[var(--text-title)] p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)] hover:text-[var(--text-title)]"
             >
-              <X size={14} aria-hidden="true" />
+              <X size={16} aria-hidden="true" />
             </button>
           )}
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 lg:ml-auto" role="group" aria-label="Filter publications by topic">
           {categories.map((cat) => (
             <button
               key={cat.id}
               type="button"
               aria-pressed={selectedCategory === cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`
-                px-3.5 py-1.5 rounded-full font-mono text-xs transition-all duration-200 cursor-pointer
-                ${selectedCategory === cat.id
-                  ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-ink)] font-semibold shadow-sm'
-                  : 'bg-[var(--bg-input)] theme-body border border-[var(--border-main)] hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]'}
-              `}
+              className={`btn btn-sm ${selectedCategory === cat.id ? 'btn-primary' : 'btn-line'}`}
             >
               {cat.label}
             </button>
@@ -84,23 +78,18 @@ export default function PublicationsSection({ onCopyBibtex }) {
         </div>
       </div>
 
-      {/* Publications List */}
-      <div className="space-y-4">
-        {filteredPubs.length > 0 ? (
-          filteredPubs.map((pub) => (
-            <PublicationCard 
-              key={pub.id} 
-              pub={pub} 
-              onCopyBibtex={onCopyBibtex} 
-            />
-          ))
-        ) : (
-          <div className="p-10 text-center glass-card rounded-xl border border-dashed border-[var(--border-main)] theme-muted font-mono text-xs">
-            <FileText size={28} className="mx-auto mb-2 opacity-60" />
-            <p>No publication records found matching "{searchQuery}".</p>
-          </div>
-        )}
-      </div>
+      {filteredPubs.length > 0 ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          {filteredPubs.map((pub) => (
+            <PublicationCard key={pub.id} pub={pub} onCopyBibtex={onCopyBibtex} />
+          ))}
+        </div>
+      ) : (
+        <div className="flat-card flex flex-col items-center gap-2 p-10 text-center">
+          <FileText size={28} aria-hidden="true" />
+          <p className="deck-body">No publication records found matching "{searchQuery}".</p>
+        </div>
+      )}
     </section>
   );
 }

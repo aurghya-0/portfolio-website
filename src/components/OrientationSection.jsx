@@ -1,127 +1,72 @@
 import React from 'react';
 import { RESEARCH_PILLARS, KEY_METRICS } from '../data/portfolioData';
-import { Cpu, TrendingUp, Activity, GitBranch, Contact, Sparkles, Award, BookOpen, ShieldCheck } from 'lucide-react';
+import SlideHeading from './SlideHeading';
 
 export default function OrientationSection() {
-  const getPillarIcon = (iconName) => {
-    switch (iconName) {
-      case 'microchip': return <Cpu className="w-5 h-5 text-[var(--accent-crimson)] mb-2" />;
-      case 'trending-up': return <TrendingUp className="w-5 h-5 text-[var(--accent-crimson)] mb-2" />;
-      case 'activity': return <Activity className="w-5 h-5 text-[var(--accent-crimson)] mb-2" />;
-      case 'git-branch': return <GitBranch className="w-5 h-5 text-[var(--accent-crimson)] mb-2" />;
-      default: return <Cpu className="w-5 h-5 text-[var(--accent-crimson)] mb-2" />;
-    }
-  };
-
   return (
-    <section className="py-12 lg:py-16 px-6 sm:px-10 lg:px-12 border-b border-[var(--border-main)]">
-      {/* Header Block Split into 2 Balanced Columns */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start mb-10">
-        {/* Left Column: Title & Mission */}
-        <div className="space-y-3.5">
-          <div>
-            <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-crimson)] tracking-widest uppercase mb-2 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent-crimson)]"></span>
-              <span>Orientation & Overview</span>
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold theme-title tracking-tight">
-              Academic Profile & Research Pillars
-            </h2>
-          </div>
+    <section className="slide-inner">
+      <SlideHeading index="01">
+        Academic Profile
+        <br />
+        &amp; Research Pillars
+      </SlideHeading>
 
-          <p className="text-base sm:text-lg theme-title leading-relaxed font-semibold font-sans">
-            My academic mission sits at the intersection of high-performance computing, open-source software engineering, and applied artificial intelligence—bridging theoretical computer science with maintainable, real-world systems.
+      <div className="grid items-start gap-8 lg:grid-cols-[7fr_5fr] lg:gap-12">
+        <div>
+          <p className="deck-lead">
+            My academic mission sits at the intersection of high-performance computing, open-source
+            software engineering, and applied artificial intelligence—bridging theoretical computer
+            science with maintainable, real-world systems.
           </p>
-
-          <p className="text-xs sm:text-sm theme-muted leading-relaxed font-sans">
-            Through rigorous course instruction, Outcome-Based Education (OBE) curriculum design, and student innovation club advisorship, I focus on building production-grade computational skills. My research spans parallel algorithm optimization, financial risk modeling, edge IoT telemetry, and open-source academic tools.
+          <p className="deck-body mt-4 max-w-2xl">
+            Through rigorous course instruction, Outcome-Based Education (OBE) curriculum design, and
+            student innovation club advisorship, I focus on building production-grade computational
+            skills. My research spans parallel algorithm optimization, financial risk modeling, edge IoT
+            telemetry, and open-source academic tools.
           </p>
         </div>
 
-        {/* Right Column: Academic Highlights Card */}
-        <div className="glass-card p-4 sm:p-5 rounded-2xl border border-[var(--border-main)] space-y-3">
-          <div className="font-mono text-xs text-[var(--accent-gold)] uppercase tracking-wider font-bold pb-2 border-b border-[var(--border-main)] flex items-center gap-2">
-            <Sparkles size={14} className="text-[var(--accent-crimson)]" aria-hidden="true" />
-            <span>Academic Highlights</span>
-          </div>
-
-          <div className="divide-y divide-[var(--border-main)] text-xs">
-            <div className="py-2.5 flex items-center gap-2">
-              <ShieldCheck size={14} className="text-[var(--accent-crimson)] shrink-0" aria-hidden="true" />
-              <div>
-                <div className="font-bold theme-title">OBE & NAAC Lead</div>
-                <div className="text-xs theme-muted font-mono">Criteria 2 Accreditation</div>
-              </div>
-            </div>
-
-            <div className="py-2.5 flex items-center gap-2">
-              <BookOpen size={14} className="text-[var(--accent-gold)] shrink-0" aria-hidden="true" />
-              <div>
-                <div className="font-bold theme-title">CTAN & Typst Author</div>
-                <div className="text-xs theme-muted font-mono">Global Open Source Packages</div>
-              </div>
-            </div>
-
-            <div className="py-2.5 flex items-center gap-2">
-              <Cpu size={14} className="text-[var(--accent-crimson)] shrink-0" aria-hidden="true" />
-              <div>
-                <div className="font-bold theme-title">NVIDIA Jetson AI Lab</div>
-                <div className="text-xs theme-muted font-mono">Edge Computing Lead</div>
-              </div>
-            </div>
+        <div>
+          <h3 className="deck-label mb-3">Academic Highlights</h3>
+          <div className="flat-card p-4 sm:p-5">
+            <dl className="divide-y divide-[var(--border-main)]">
+              {KEY_METRICS.map((fact) => (
+                <div
+                  key={fact.key}
+                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 first:pt-0 last:pb-0"
+                >
+                  <dt className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                    {fact.key}
+                  </dt>
+                  <dd
+                    className={`font-heading text-[1.05rem] font-bold leading-snug ${
+                      fact.highlight ? 'text-[var(--accent-red)]' : 'text-[var(--text-title)]'
+                    }`}
+                  >
+                    {fact.val}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>
 
-      {/* Balanced 2-Column Grid: Research Pillars (Left) vs Key Metrics (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {/* 4 Core Research Pillars Grid */}
-        <div className="flex flex-col justify-between space-y-3.5">
-          <div className="font-mono text-xs tracking-wider uppercase text-[var(--accent-gold)] pb-2 border-b border-[var(--border-main)] flex items-center gap-2 font-semibold">
-            <Cpu size={15} className="text-[var(--accent-crimson)]" />
-            <span>Research Pillars</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 h-full">
-            {RESEARCH_PILLARS.map((pillar) => (
-              <div 
-                key={pillar.id}
-                className="glass-card p-4 rounded-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group"
-              >
-                <div>
-                  {getPillarIcon(pillar.icon)}
-                  <h3 className="font-semibold theme-title text-sm mb-1 group-hover:text-[var(--accent-crimson)] transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs theme-muted leading-relaxed">
-                    {pillar.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Key Metrics Facts Table Card */}
-        <div className="flex flex-col justify-between space-y-3.5">
-          <div className="font-mono text-xs tracking-wider uppercase text-[var(--accent-gold)] pb-2 border-b border-[var(--border-main)] flex items-center gap-2 font-semibold">
-            <Contact size={15} className="text-[var(--accent-crimson)]" />
-            <span>Key Academic Metrics</span>
-          </div>
-
-          <div className="glass-card p-5 sm:p-6 rounded-xl border border-[var(--border-main)] h-full flex flex-col justify-between">
-            <div className="divide-y divide-[var(--border-main)] flex flex-col justify-between h-full">
-              {KEY_METRICS.map((fact, idx) => (
-                <div key={idx} className="py-3 flex justify-between items-center gap-3 text-xs sm:text-sm my-auto">
-                  <span className="theme-muted font-medium">{fact.key}</span>
-                  <span className={`font-semibold text-right ${fact.highlight ? 'font-mono text-[var(--accent-crimson)] font-bold bg-[var(--bg-tag)] px-2.5 py-1 rounded-lg border border-[var(--border-main)]' : 'theme-heading'}`}>
-                    {fact.val}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+      <div className="deck-rule mt-8 pt-5">
+        <h3 className="deck-label mb-4">Research Pillars</h3>
+        <ol className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+          {RESEARCH_PILLARS.map((pillar, idx) => (
+            <li key={pillar.id} className="border-t-2 border-[var(--border-main)] pt-3">
+              <span className="block font-display text-[1.75rem] leading-none text-[var(--accent-red)]">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <h4 className="mt-2 font-heading text-[1.2rem] font-extrabold leading-tight text-[var(--text-title)]">
+                {pillar.title}
+              </h4>
+              <p className="mt-1.5 text-[1rem] leading-relaxed text-[var(--text-body)]">{pillar.desc}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

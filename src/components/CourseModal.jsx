@@ -12,7 +12,7 @@ export default function CourseModal({ course, onClose }) {
   if (!course) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--overlay)] ">
       {/* Backdrop click to close */}
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -22,10 +22,10 @@ export default function CourseModal({ course, onClose }) {
         aria-modal="true"
         aria-labelledby="course-modal-title"
         tabIndex={-1}
-        className="relative w-full max-w-2xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[85vh] flex flex-col my-auto"
+        className="relative w-full max-w-2xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-2xl overflow-hidden z-10 max-h-[85vh] flex flex-col my-auto"
       >
         {/* Modal Header */}
-        <div className="p-6 border-b border-[var(--border-main)] bg-gradient-to-r from-[var(--bg-surface)] to-[var(--bg-card)] flex items-start justify-between gap-4">
+        <div className="p-6 border-b border-[var(--border-main)] bg-[var(--bg-surface)] flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1.5 font-mono text-xs font-bold text-[var(--accent-gold)]">
               <span className="bg-[var(--bg-tag)] border border-[var(--border-main)] px-2 py-0.5 rounded">

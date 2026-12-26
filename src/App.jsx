@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import useTheme from './hooks/useTheme';
-import MobileHeader from './components/MobileHeader';
-import SidebarNav from './components/SidebarNav';
+import { DECK_SLIDES } from './data/portfolioData';
+import { scrollBehavior } from './utils/motion';
+import TopBar from './components/TopBar';
+import IndexMenu from './components/IndexMenu';
 import HeroSection from './components/HeroSection';
 import OrientationSection from './components/OrientationSection';
 import PublicationsSection from './components/PublicationsSection';
@@ -22,7 +24,7 @@ import PresentationModal from './components/PresentationModal';
 import PageTransitionCurtain from './components/PageTransitionCurtain';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState('orientation');
+  const [activeSection, setActiveSection] = useState('cover');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -56,8 +58,16 @@ export default function App() {
     }, 3000);
   };
 
+  const navigateToSlide = (id) => {
+    setIsMenuOpen(false);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    });
+  };
+
   useEffect(() => {
-    const sectionIds = ['orientation', 'publications', 'teaching', 'courseware', 'experience', 'leadership', 'opensource', 'toolkit', 'contact'];
+    const sectionIds = DECK_SLIDES.map((slide) => slide.id);
     let offsets = [];
     let frame = null;
 
@@ -69,8 +79,8 @@ export default function App() {
     };
 
     const updateActive = () => {
-      const scrollPos = window.scrollY + 180;
-      let current = 'orientation';
+      const scrollPos = window.scrollY + 120;
+      let current = sectionIds[0];
       for (let i = offsets.length - 1; i >= 0; i--) {
         if (scrollPos >= offsets[i].top) {
           current = offsets[i].id;
@@ -106,63 +116,89 @@ export default function App() {
   }, []);
 
   return (
-    <div className="app-container relative">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent-solid)] focus:text-[var(--accent-solid-ink)] focus:font-mono focus:text-xs focus:font-semibold focus:shadow-lg"
-      >
+    <div className="relative min-h-screen">
+      <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
       <PageTransitionCurtain isTransitioning={transitionState.active} message={transitionState.message} />
-      <ScrollProgress />
-      <div className="bg-grid-pattern fixed inset-0 pointer-events-none"></div>
-
-      <MobileHeader 
-        isOpen={isMenuOpen} 
-        toggleMenu={() => setIsMenuOpen(!isMenuOpen)} 
+      <TopBar
+        activeSection={activeSection}
+        onNavigate={navigateToSlide}
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenPresentation={() => setIsPresentationOpen(true)}
+        onOpenMenu={() => setIsMenuOpen(true)}
+        menuOpen={isMenuOpen}
         theme={theme}
         onThemeChange={handleThemeChange}
       />
+      <ScrollProgress />
 
-      <div className="shell">
-        <SidebarNav 
-          activeSection={activeSection} 
-          isOpen={isMenuOpen} 
-          closeMenu={() => setIsMenuOpen(false)} 
-          theme={theme}
-          onThemeChange={handleThemeChange}
-          onOpenPresentation={() => setIsPresentationOpen(true)}
-        />
-
-        <main id="main-content" tabIndex={-1}>
-          <HeroSection 
-            onOpenSearch={() => setIsSearchOpen(true)} 
+      <main id="main-content" tabIndex={-1}>
+        <div id="cover" className="slide tone-blue">
+          <HeroSection
+            onOpenSearch={() => setIsSearchOpen(true)}
             onOpenPresentation={() => setIsPresentationOpen(true)}
             onOpenCv={() => setIsCvOpen(true)}
           />
+        </div>
+
+        <div id="orientation" className="slide tone-paper">
           <OrientationSection />
+        </div>
+
+        <div id="publications" className="slide tone-blue">
           <PublicationsSection onCopyBibtex={triggerToast} />
+        </div>
+
+        <div id="teaching" className="slide tone-paper">
           <TeachingSection onSelectCourse={(course) => setSelectedCourse(course)} />
-          <CoursewareSection 
-            onSelectSite={(site) => setSelectedCoursewareSite(site)} 
+        </div>
+
+        <div id="courseware" className="slide tone-red">
+          <CoursewareSection
+            onSelectSite={(site) => setSelectedCoursewareSite(site)}
             onTransition={setTransitionState}
           />
+        </div>
+
+        <div id="experience" className="slide tone-paper">
           <ExperienceSection />
+        </div>
+
+        <div id="leadership" className="slide tone-blue">
           <LeadershipSection />
+        </div>
+
+        <div id="opensource" className="slide tone-paper">
           <OpenSourceSection />
+        </div>
+
+        <div id="toolkit" className="slide tone-blue">
           <ToolkitSection />
+        </div>
+
+        <div id="contact" className="slide tone-red">
           <ContactSection onToast={triggerToast} />
-        </main>
-      </div>
+        </div>
+      </main>
 
       <Toast message={toastMessage} />
       <CommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
       <CourseModal course={selectedCourse} onClose={() => setSelectedCourse(null)} />
       <CoursewareModal site={selectedCoursewareSite} onClose={() => setSelectedCoursewareSite(null)} />
       <CvModal isOpen={isCvOpen} onClose={() => setIsCvOpen(false)} />
-      <PresentationModal 
-        isOpen={isPresentationOpen} 
-        onClose={() => setIsPresentationOpen(false)} 
+      <PresentationModal
+        isOpen={isPresentationOpen}
+        onClose={() => setIsPresentationOpen(false)}
+        theme={theme}
+        onThemeChange={handleThemeChange}
+      />
+      <IndexMenu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        onNavigate={navigateToSlide}
+        onOpenPresentation={() => setIsPresentationOpen(true)}
+        activeSection={activeSection}
         theme={theme}
         onThemeChange={handleThemeChange}
       />

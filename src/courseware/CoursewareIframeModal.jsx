@@ -15,7 +15,7 @@ export default function CoursewareIframeModal({ site, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/80 backdrop-blur-md"
+        className="fixed inset-0 bg-[var(--overlay)] "
         onClick={onClose}
         aria-hidden="true"
       />
@@ -27,11 +27,11 @@ export default function CoursewareIframeModal({ site, onClose }) {
         aria-modal="true"
         aria-labelledby="preview-modal-title"
         tabIndex={-1}
-        className="relative w-full max-w-6xl h-[92vh] bg-[var(--bg-page)] border border-[var(--border-main)] rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between z-10 font-sans"
+        className="relative w-full max-w-6xl h-[92vh] bg-[var(--bg-page)] border border-[var(--border-main)] rounded-2xl overflow-hidden flex flex-col justify-between z-10 font-sans"
       >
         
         {/* Header Control Bar */}
-        <div className="px-4 sm:px-6 py-3 bg-[var(--bg-sidebar)] backdrop-blur-xl border-b border-[var(--border-main)] flex items-center justify-between gap-4 shrink-0">
+        <div className="px-4 sm:px-6 py-3 bg-[var(--bg-sidebar)] border-b border-[var(--border-main)] flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 overflow-hidden">
             <div className="p-1.5 rounded-lg bg-[var(--bg-tag)] text-[var(--accent-crimson)] shrink-0" aria-hidden="true">
               <Monitor size={16} />
@@ -51,7 +51,7 @@ export default function CoursewareIframeModal({ site, onClose }) {
               href={site.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--accent-solid)] to-[var(--accent-solid-end)] hover:opacity-90 text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl bg-[var(--accent-solid)] hover:bg-[var(--accent-solid-hover)] text-[var(--accent-solid-ink)] font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
               aria-label={`Open ${site.title} in a new tab`}
               title="Open in New Tab"
             >

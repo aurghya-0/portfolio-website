@@ -1,12 +1,12 @@
 # Aurghyadip Kundu — Academic & Faculty Portfolio (React + Vite)
 
-A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor in the Department of Engineering, Science and Humanities at VIT Pune. Built with **React 18**, **Vite**, and styled with an **Academic Syllabus** layout and a **Midnight Herbarium & Pressed Sage** theming family across dark, light, and sepia modes.
+A modern, high-performance, single-page academic portfolio application for **Aurghyadip Kundu**, Assistant Professor in the Department of Engineering, Science and Humanities at VIT Pune. Built with **React 18**, **Vite**, and styled as a flat **Blue–White–Red Lecture Deck** — full-height section slides, oversized Anton display type, solid cobalt/paper/signal-red fields, slightly rounded corners, and light/dark themes applied before first paint.
 
 ---
 
 ## 🌟 Key Features
 
-- **Academic Syllabus Navigation (`SidebarNav`)**: Sticky sidebar with section navigation, active-section tracking, a mobile drawer, and a three-mode theme switcher (`Dark`, `Light`, `Sepia`, `System`).
+- **Slide Deck Navigation (`TopBar`, `IndexMenu`)**: Fixed flat top bar with monogram, section links, slide counter, previous/next arrows, full-screen index overlay, and a three-mode theme switcher (`Light`, `Dark`, `System`).
 - **Interactive Publications Catalog (`PublicationsSection`)**:
   - Live full-text search across paper titles, venues, abstracts, and keywords.
   - Category filter tabs (*AI & Risk Optimisation*, *IoT & Healthcare*, *Software Engineering*).
@@ -17,7 +17,7 @@ A modern, high-performance, single-page academic portfolio application for **Aur
 - **Institutional Leadership & Service (`LeadershipSection`)**: Faculty advisory, CodeNEST club mentorship, Open Source Student Developers Club, and NVIDIA Jetson Lab governance.
 - **Toolkit & Qualifications (`ToolkitSection`)**: Matrix of technical competencies (CUDA, OpenMP, MPI, Python, C/C++) and academic degrees (M.Tech CSE, B.Tech CSE).
 - **Office Hours & Direct Inquiry Form (`ContactSection`)**: Direct email/social cards and interactive contact form with mail client fallback.
-- **Themeable Academic Aesthetics**: Typography with Google Fonts (*Bodoni Moda*, *Spectral*, *Hanken Grotesk*, *Azeret Mono*), Lucide React and inline brand SVG icons, dark/light/sepia themes applied before first paint, and reduced-motion support.
+- **Flat Academic Aesthetics**: Typography with Google Fonts (*Anton*, *Archivo*, *Public Sans*, *DM Mono*), Lucide React and inline brand SVG icons, light/dark themes applied before first paint, no gradients or shadows, and reduced-motion support.
 
 ---
 
@@ -39,7 +39,7 @@ A modern, high-performance, single-page academic portfolio application for **Aur
 │   │   └── index.css   # CSS design system, theme tokens & layout
 │   ├── App.jsx         # Main application container & scroll observer
 │   └── main.jsx        # React application entry point
-├── index.html          # Vite HTML template with Google Fonts & CDN icons
+├── index.html          # Vite HTML template with Google Fonts & favicon
 ├── package.json        # NPM dependencies & scripts
 ├── vite.config.js      # Vite build configuration
 └── README.md           # Project documentation
